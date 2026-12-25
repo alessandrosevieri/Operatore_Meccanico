@@ -24,7 +24,7 @@ export function estrai(t) {
   return { buone, rotte: rotte + Math.max(0, T.split('[[OM1.').length - 1 - buone.length - rotte) };
 }
 export function aggiungi(nuove) { const v = leggi(), ho = new Set(v.map(x => x.id)); let n = 0; for (const o of nuove) if (!ho.has(o.id)) { ho.add(o.id); v.unshift(o); n++; } scrivi(v.slice(0, 500)); return n; }
-export const luogo = d => d.lezione ? `lezione guidata ${d.lezione}` : d.incarico ? `incarico ${d.incarico}${d.livello ? ', ' + d.livello : ''}${d.due ? ', due viste' : ''}` : d.pagina || 'sito';
+export const luogo = d => d.lezione ? `lezione guidata ${d.lezione}` : d.incarico ? `incarico ${d.incarico}${d.livello ? ', ' + d.livello : ''}${d.due ? (d.missione === 'misura-perno' ? ', micrometro fuori zero' : ', due viste') : ''}` : d.pagina || 'sito';
 export const messaggio = v => ['Segnalazioni per il docente, sito Operatore meccanico.', 'Non cancellare le righe fra parentesi quadre.', '', ...v.flatMap(o => [`${CARTELLE[o.cartella]}, ${luogo(o.dove)}: ${TIPI[o.tipo]}.`, o.testo, codice(o), ''])].join('\n');
 
 const STILE = `#segnalaB{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;min-height:46px;padding:0 15px;border:1px solid #f29a2e;border-radius:23px;background:#26292c;color:#f0f1ef;font:600 14.5px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0008}header #segnalaB{position:static;min-height:40px;padding:0 10px;border-radius:9px;background:var(--alto);border-color:var(--linea);box-shadow:none;font-weight:400;display:grid;place-items:center}@media (max-width:760px){#segnalaB span{display:none}}#segnalaB:focus-visible,#segnala :focus-visible{outline:3px solid #74dcc6;outline-offset:2px}

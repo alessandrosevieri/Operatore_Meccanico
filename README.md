@@ -3,6 +3,7 @@
 Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costruisce il pezzo, lo si misura.
 
 - [Il blocco in tre viste](officina/tre-viste.html): proiezioni ortogonali, linee, quote, fresatura di cave e gradini
+- [Il perno da misurare](officina/misura-perno.html): quote e scostamenti, calibro, micrometro, errori di misura, decisione sul pezzo
 
 - [Cento lezioni guidate](lezioni.html): lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
@@ -29,7 +30,7 @@ Per pubblicare: *Settings → Pages → Deploy from a branch*, ramo `main`, cart
 Vale per tutte le modifiche, presenti e future. Nelle pagine degli studenti non ci sono pulsanti, collegamenti o testi che portano all’area docente. I link e i QR per gli studenti (lezioni, prove, verifiche, sfide, segnalazioni) non la indicano mai. In questo file non si scrive come aprirla.
 
 ## Correggere testi e valori
-Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/tre-viste-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs`.
+Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`: `tre-viste-dati.js` e `misura-perno-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs` e `node officina/test/misura-perno.test.mjs`.
 
 | File in `officina/js` | Contenuto |
 |---|---|
@@ -41,7 +42,11 @@ Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/tre-viste-dat
 | `accesso.js`, `programma.js` | elenco delle lezioni e divisione per anno |
 
 ## Semplificazioni dichiarate
-Giri e avanzamento sono già impostati. Il grezzo è già a misura. Cave e gradini attraversano tutto il pezzo e hanno il fondo a spigolo vivo. Le parallele sono già giuste e la morsa ben stretta tiene sempre. La profondità massima di una passata, metà del diametro, è un valore tipico: si confronta con il manuale. Le misure hanno piccoli scarti simulati, entro 0,03 mm. La simulazione prepara al laboratorio, non sostituisce l’addestramento con il docente.
+**Il blocco in tre viste.** Giri e avanzamento sono già impostati. Il grezzo è già a misura. Cave e gradini attraversano tutto il pezzo e hanno il fondo a spigolo vivo. Le parallele sono già giuste e la morsa ben stretta tiene sempre. La profondità massima di una passata, metà del diametro, è un valore tipico: si confronta con il manuale. Le misure hanno piccoli scarti simulati, entro 0,03 mm. 
+
+**Il perno da misurare.** Si misura in un punto solo. Il pezzo è già sbavato e a 20 °C. L’errore di chi stringe troppo (0,1 mm con il calibro, 0,03 mm con il micrometro) e quello di un truciolo sotto il contatto (0,1 e 0,04 mm) sono valori tipici.
+
+La simulazione prepara al laboratorio, non sostituisce l’addestramento con il docente.
 
 ## Dati e privacy
 Nessun server e nessun account. Sul dispositivo restano solo livello, lavori fatti, soprannome facoltativo e segnalazioni scritte. Il punteggio nel link di una sfida si può falsificare: va bene per giocare, non per i voti.

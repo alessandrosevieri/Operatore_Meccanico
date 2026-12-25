@@ -1,6 +1,7 @@
 // Quali lezioni vedono gli studenti: tutte, oppure solo quelle scritte nel link con cui sono entrati.
 export const LEZIONI = [
-  { id: 'tre-viste', titolo: 'Il blocco in tre viste', sotto: 'Leggi il disegno, metti il pezzo in morsa e fresalo.', temi: 'Proiezioni ortogonali, linee, quote, fresatura', url: 'officina/tre-viste.html', guidate: 'lezioni.html' }
+  { id: 'tre-viste', titolo: 'Il blocco in tre viste', sotto: 'Leggi il disegno, metti il pezzo in morsa e fresalo.', temi: 'Proiezioni ortogonali, linee, quote, fresatura', url: 'officina/tre-viste.html', guidate: 'lezioni.html' },
+  { id: 'misura-perno', titolo: 'Il perno da misurare', sotto: 'Trova le quote, misura il perno e decidi se va bene.', temi: 'Calibro, micrometro, scostamenti, tolleranze generali', url: 'officina/misura-perno.html' }
 ];
 const Q = new URLSearchParams(location.search), noto = id => LEZIONI.some(l => l.id === id);
 // La scelta del docente viaggia nel link: «a.b_20270120» = la lezione a subito, la b dal 20 gennaio 2027.
