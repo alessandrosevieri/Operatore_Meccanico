@@ -1,1 +1,33 @@
-# Operatore_Meccanico
+# Operatore meccanico
+
+Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costruisce il pezzo, lo si misura.
+
+- [Il blocco in tre viste](officina/tre-viste.html): proiezioni ortogonali, linee, quote, fresatura di cave e gradini
+
+## Decidere che cosa vedono gli studenti
+Tutto dalla pagina `docente.html`: si accendono le lezioni e si manda il link o il QR. La scelta è scritta nel link, quindi non serve toccare GitHub. Chi apre il sito senza link vede l’elenco di `lezioni-visibili.json`, di solito vuoto.
+
+Per pubblicare: *Settings → Pages → Deploy from a branch*, ramo `main`, cartella `/ (root)`. Aprire i file con un doppio clic non basta: i moduli JavaScript funzionano solo da un indirizzo web.
+
+## Regola: l’area docente non si vede dalle pagine degli studenti
+Da mantenere in ogni modifica. La pagina studenti e le missioni non hanno pulsanti o collegamenti verso `docente.html`. I link e i QR per gli studenti (lezioni, prove, verifiche, sfide) non contengono mai `docente`. Il parametro `?docente` apre una missione al docente solo per quella visita: il browser non lo ricorda.
+
+## Correggere testi e valori
+Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/tre-viste-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs`.
+
+| File in `officina/js` | Contenuto |
+|---|---|
+| `missioni/` | testi e dati correggibili |
+| `fisica/` | solidi, taglio della fresa, generatore degli incarichi, senza grafica |
+| `disegno/` | dal solido alle viste, quote e tavola in SVG |
+| `grafica/` | scene 3D |
+| `base.js` | motore comune: schede, calcoli, guida, verifica, sfida |
+| `accesso.js`, `programma.js` | elenco delle lezioni e divisione per anno |
+
+## Semplificazioni dichiarate
+Giri e avanzamento sono già impostati. Il grezzo è già a misura. Cave e gradini attraversano tutto il pezzo e hanno il fondo a spigolo vivo. Le parallele sono già giuste e la morsa ben stretta tiene sempre. La profondità massima di una passata, metà del diametro, è un valore tipico: si confronta con il manuale. Le misure hanno piccoli scarti simulati, entro 0,03 mm. La simulazione prepara al laboratorio, non sostituisce l’addestramento con il docente.
+
+## Dati e privacy
+Nessun server e nessun account. Sul dispositivo restano solo livello, lavori fatti e soprannome facoltativo. Il punteggio nel link di una sfida si può falsificare: va bene per giocare, non per i voti.
+
+Grafica: [Three.js](https://threejs.org), licenza MIT, in `officina/js/vendor`.

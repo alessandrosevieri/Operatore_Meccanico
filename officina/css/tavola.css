@@ -1,0 +1,24 @@
+/* Disegno tecnico: linee grosse e fini come sul foglio, arancione solo dove si tocca */
+.tav{display:block;width:100%;height:auto;touch-action:manipulation}
+.tav line,.tav path,.tav circle,.tav rect{fill:none;stroke:#f0f1ef}
+.tav .gr{stroke-width:1;stroke-linecap:round}.tav .tr{stroke-width:.65;stroke-dasharray:2.6 1.5;stroke:#cdd3d4}
+.tav .fi{stroke-width:.35;stroke:#8d9a9f}.tav .q path{stroke-width:.3;stroke:#8d9a9f}.tav .q .fr{fill:#8d9a9f;stroke:none}
+.tav text{fill:#f0f1ef;font:6.6px "Segoe UI",Roboto,system-ui,sans-serif;text-anchor:middle}.tav .nv{text-anchor:start;fill:#9aa6aa;font-size:5.6px}.tav .isc{text-anchor:start;font-size:5.2px;fill:#c4cbcd}
+.tav .acc{stroke:#74dcc6;stroke-width:1.5}.tav .rag{stroke:#74dcc6;stroke-width:.35;stroke-dasharray:1 1.2}.tav .sba{stroke:#ff7d6b;stroke-width:1.4}.tav .man{stroke:#66c28a;stroke-width:1.2;stroke-dasharray:1.4 1.4}
+.tav .attiva{stroke:#f29a2e;stroke-width:.7;stroke-dasharray:3 2;fill:#f29a2e0d;cursor:pointer}.tav .mob{stroke:#f29a2e;stroke-width:1.3}.tav .pomo{fill:#f29a2e;stroke:none;cursor:grab}.tav .fuo{stroke:#f29a2e;stroke-width:2.4;opacity:.8}
+.tav .tocca{cursor:pointer}.tav .tocca text{fill:#f29a2e;font-weight:700}.tav .presa text{fill:#74dcc6;font-weight:700}.tav g:focus-visible{outline:.8px solid #74dcc6}
+.carta{background:var(--fondo);border:1px solid var(--linea);border-radius:10px;padding:6px;margin:0 0 9px}.carta.lampeggia{animation:lamp 1.1s ease-out infinite}.carta.muovi .tav{touch-action:none}
+#disegno{position:absolute;left:12px;bottom:12px;width:min(40%,390px);background:#17191bf0;border:1px solid var(--linea);border-radius:10px;padding:7px;z-index:2}#disegno.pieno{left:0;right:0;top:0;bottom:0;width:auto;border:0;border-radius:0;background:var(--fondo);padding:50px 8px 6px;z-index:2}#disegno.pieno .tav{width:100%;height:100%}
+.viste,#avviso{z-index:3}#segni{z-index:1}
+.mosse{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.mosse button{min-height:54px;border:1px solid var(--tocca);background:var(--alto);border-radius:10px;font-size:12.5px;line-height:1.2;padding:4px;color:var(--tenue)}.mosse b{display:block;color:var(--testo);font-size:20px;line-height:1.1}
+.frese{grid-template-columns:repeat(6,1fr)}.frese button{min-height:46px;padding:2px}.prev.tre{grid-template-columns:repeat(3,1fr)}.prev.tre button{font-size:14px;padding:4px 3px}.sic{margin-top:10px}.sic button[aria-pressed=true]{background:#22302a;border-color:var(--bene);color:var(--testo)}
+.picc{min-height:44px;padding:0 14px;border:1px solid var(--tocca);background:var(--alto);border-radius:9px}.mis small{color:var(--strum)!important;font-family:var(--mono)}
+.emergenza{display:block;width:100%;min-height:48px;margin-top:9px;border:0;border-radius:11px;background:#c23b2e;color:#fff;font-weight:700}
+dialog.largo{max-width:min(98vw,1100px)}dialog details{border-bottom:1px solid var(--linea);padding:9px 0}dialog summary{cursor:pointer;min-height:30px;font-weight:600}
+.riga .passo button{width:42px}.riga .passo output{min-width:44px}
+@media (max-width:360px){.riga .passo button{width:38px}.riga .passo output{min-width:36px}.mosse button{font-size:11.5px}}
+@media (max-width:880px) and (orientation:portrait){.app{grid-template-columns:minmax(0,1fr)}.pannello{min-width:0}body[data-scheda=inizio] .app,body[data-scheda=leggi] .app{grid-template-rows:39% minmax(0,1fr)}#sotto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.carta{padding:3px;margin-bottom:7px}.presa[data-presa^=acc] em,.presa[data-presa^=mis] em{display:none}.leve{margin-top:0}}
+@media (max-width:950px) and (orientation:landscape){.presa[data-presa^=acc] em,.presa[data-presa^=mis] em{display:none}.carta{padding:3px}#ora{padding:6px 10px;margin-top:5px;font-size:14.5px}}
+#disegno.pieno~#avviso{bottom:auto;top:8px;width:max-content}
+.riga{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:950px) and (orientation:landscape),(max-width:380px){.riga b{font-size:14.5px}.riga .passo{gap:3px}.riga .passo button{width:38px}.riga .passo output{min-width:36px;font-size:15px}}
