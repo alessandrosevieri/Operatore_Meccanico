@@ -1,0 +1,1 @@
+# Operatore_Meccanico
