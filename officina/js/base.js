@@ -136,7 +136,7 @@ export async function missione(M) {
   const lascia = () => { let q = false; for (const k in tenuti) { q ||= tenuti[k]; delete tenuti[k]; } if (q) { M.lascia?.(C); salva(); } }, via = () => { lascia(); if (S) salva(); };
   // ---------- Avvio
   addEventListener('pagehide', via); document.addEventListener('visibilitychange', () => { if (document.hidden) via(); });
-  try { sc = new Palco($('#tela'), M.viste(C)); } catch (e) { $('#caricamento').textContent = 'Questo dispositivo non riesce ad aprire la grafica 3D. Prova con un browser aggiornato.'; console.warn(e); return; }
+  try { sc = new Palco($('#tela'), M.viste(C)); } catch (e) { $('#caricamento').textContent = 'Questo dispositivo non riesce ad aprire la grafica 3D. Prova con un browser aggiornato.'; pulsante(contesto, $('#bMenu').parentNode, $('#bMenu')); $('#bAiuto').hidden = $('#bMenu').hidden = true; console.warn(e); return; }
   M.crea(sc.s, C); suono.attivo = memoria('').leggi('suono', true); creaPrese(); document.addEventListener('click', clic); M.ascolta?.(C);
   document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-tieni]'); if (b && !b.disabled) { e.preventDefault(); sveglia(); b.focus({ preventScroll: true }); tenuti[b.dataset.tieni] = true; } }); for (const ev of ['pointerup', 'pointercancel', 'blur']) addEventListener(ev, lascia);
   addEventListener('keydown', e => { const b = e.target.closest?.('[data-tieni]'); if (b && !b.disabled && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); sveglia(); tenuti[b.dataset.tieni] = true; } }); addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') lascia(); });
