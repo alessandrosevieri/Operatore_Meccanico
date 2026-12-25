@@ -17,6 +17,6 @@ export async function visibili() {
 }
 // Una missione si apre se è fra quelle visibili, oppure da un link del docente o di una sfida.
 export async function consenti(id) {
-  if (Q.has('incarico') || Q.has('sfida') || Q.has('docente')) return true; if ((await visibili()).includes(id)) return true;
+  if (Q.has('incarico') || Q.has('sfida') || Q.has('lezione') || Q.has('docente')) return true; if ((await visibili()).includes(id)) return true;
   document.body.innerHTML = '<main style="max-width:460px;margin:18vh auto;padding:0 20px"><h1 style="font-size:23px;margin:0 0 8px">Questa lezione non è ancora aperta</h1><p style="color:#b3babc">Usa l’ultimo link che ti ha mandato il docente.</p><p><a style="color:#f29a2e" href="../">Vai alle lezioni aperte</a></p></main>'; return false;
 }

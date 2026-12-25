@@ -10,7 +10,7 @@ export const REGOLE = {
 };
 const R = REGOLE, CON = ['linea', 'conto', 'formula', 'aiuto', 'sicurezza'];
 export const nuove = () => ({ linea: 0, conto: 0, formula: 0, aiuto: 0, sicurezza: 0, caso: 0, giudizio: 0, visti: {} });
-export function sbaglio(S, tipo, chiave = '') { const p = S.pen, k = tipo + chiave; if (CON.includes(tipo) && !S.ver && !p.visti[k]) { p.visti[k] = 1; return 0; } p[tipo]++; return R[tipo]; }
+export function sbaglio(S, tipo, chiave = '') { if (S.esp) return 0; const p = S.pen, k = tipo + chiave; if (CON.includes(tipo) && !S.ver && !p.visti[k]) { p.visti[k] = 1; return 0; } p[tipo]++; return R[tipo]; }
 export const persi = S => ['linea', 'conto', 'formula', 'aiuto', 'sicurezza', 'caso', 'giudizio'].reduce((a, k) => a + S.pen[k] * R[k], 0) + S.rotture * R.rottura + (S.grezzi - 1) * R.grezzo;
 export function indice(S, { ok, lettura, calcoli, extra, senzaConti }) {   // lettura e calcoli: parte fatta, da 0 a 1
   const p = S.pen, giu = (m, t) => Math.max(0, Math.round(m - t)), v = {

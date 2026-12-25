@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2022"><title>Operatore meccanico · Lezioni guidate</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="officina/css/stile.css"><style>
+html,body{overflow:auto;height:auto}main{max-width:980px;margin:0 auto;padding:18px 16px 60px}h1{font-size:24px;margin:0 0 6px}main>p{margin:0 0 12px;color:var(--tenue)}h2{font-size:17px;margin:20px 0 7px}
+.filtri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.filtri label{font-size:13.5px;color:var(--tenue)}.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:7px}
+.lista a{display:block;padding:10px 12px;border:1px solid var(--tocca);border-radius:10px;background:var(--piano);color:var(--testo);text-decoration:none;min-height:58px}.lista a:hover{background:var(--alto)}.lista a:focus-visible{outline:3px solid var(--strum);outline-offset:2px}.lista small{display:block;color:var(--tenue);font-size:13.5px}
+</style></head><body><main><h1>Lezioni guidate</h1><p>Apri una lezione, imposta i valori, guarda e rispondi. Poi cambia una cosa sola e riprova.</p>
+<div class="filtri" id="filtri"><label>Argomento<select class="campo" id="arg"></select></label><label>Difficoltà<select class="campo" id="liv"><option value="0">Tutte</option><option value="1">Facile</option><option value="2">Media</option><option value="3">Difficile</option></select></label><label>Numero<input class="campo" id="num" inputmode="numeric" maxlength="3" autocomplete="off"></label></div><div id="elenco" aria-live="polite"></div></main>
+<script type="module">
+import { LEZIONI, ARGOMENTI } from './officina/js/lezioni/tre-viste-lezioni.js';
+const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), scelte = (Q.get('n') || '').split('.').map(Number).filter(n => LEZIONI.some(l => l.n === n)), LIV = ['', 'facile', 'media', 'difficile'];
+$('#arg').innerHTML = '<option value="">Tutti</option>' + ARGOMENTI.map(a => `<option>${a}</option>`).join(''); $('#num').placeholder = `da 1 a ${LEZIONI.length}`; if (scelte.length) { $('#filtri').hidden = true; $('main>p').textContent = 'Le lezioni scelte dal docente. Fanne una alla volta.'; }
+function mostra() {
+  const a = $('#arg').value, l = +$('#liv').value, n = parseInt($('#num').value), D = (scelte.length ? scelte.map(k => LEZIONI.find(x => x.n === k)) : LEZIONI).filter(x => n ? x.n === n : (!a || x.tema === a) && (!l || x.liv === l)), riga = x => `<a href="officina/tre-viste.html?lezione=${x.n}${scelte.length ? '&elenco=' + scelte.join('.') : ''}"><b>${x.n}. ${x.t}</b><small>${LIV[x.liv]}, circa ${x.min} minuti</small></a>`;
+  $('#elenco').innerHTML = (scelte.length ? `<div class="lista" style="margin-top:14px">${D.map(riga).join('')}</div>` : ARGOMENTI.map(t => { const X = D.filter(x => x.tema === t); return X.length ? `<h2>${t}</h2><div class="lista">${X.map(riga).join('')}</div>` : ''; }).join('')) || '<p style="margin-top:16px">Nessuna lezione con questa scelta.</p>';
+}
+for (const q of ['#arg', '#liv', '#num']) $(q).addEventListener('input', mostra); mostra();
+import { pulsante } from './officina/js/segnala.js'; pulsante(() => ({ pagina: 'elenco lezioni guidate' }));
+</script></body></html>

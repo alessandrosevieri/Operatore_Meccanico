@@ -1,7 +1,7 @@
 // Fisica della missione «Il blocco in tre viste»: incarichi, taglio della fresa, stato del pezzo. mm.
 import { DATI as D } from '../missioni/tre-viste-dati.js';
 import { dado } from './casuale.js';
-import { celle, confronta, connesso, SIMM, specchia, DRITTO, dimMacchina, aMacchina, aPezzo, strada } from './solido.js';
+import { celle, confronta, connesso, SIMM, specchia, DRITTO, dimMacchina, aMacchina, aPezzo, strada, MOSSE } from './solido.js';
 import { linee, appartiene, NOMI } from '../disegno/proiezioni.js';
 // Facce da cui si lavora: n = asse e segno della faccia, r = asse lungo cui corre la fresa, vista = dove si vede il profilo
 const POSTI = [{ n: [1, 1], r: 2, vista: 'PV' }, { n: [1, 1], r: 0, vista: 'PL' }, { n: [2, 1], r: 1, vista: 'PO' }, { n: [2, 1], r: 0, vista: 'PL' }, { n: [0, -1], r: 2, vista: 'PV' }, { n: [0, -1], r: 1, vista: 'PO' }];
@@ -40,6 +40,17 @@ export function incarico(numero, livello = 'guidato', due = false) {
     inc.guasto = g; inc.scatole = s.tagli; inc.sbagliato = sb; inc.assente = NOMI.filter(v => !lav.some(f => f.vista === v)).at(-1); inc.linea = lav.findLastIndex(f => !due); return inc;
   } throw new Error('incarico impossibile ' + numero);
 }
+// ---------- Pezzo descritto in una prova guidata: { dim, lav: [{ faccia, tipo, a, b, p, lato, quota, resto, via }], scala, nome, materiale }
+export const FACCE = ['sopra, corre dal davanti al fondo', 'sopra, corre da sinistra a destra', 'davanti, corre in verticale', 'davanti, corre da sinistra a destra', 'a sinistra, corre dal davanti al fondo', 'a sinistra, corre in verticale'];
+export function daScheda(q) {
+  const dim = [...q.dim], lav = q.lav.map((f, k) => ({ f, k })).filter(x => !x.f.via).map(({ f, k }) => { const P = POSTI[f.faccia || 0]; return { n: P.n, r: P.r, vista: P.vista, tipo: f.tipo || 'cava', a: f.tipo === 'gradino' ? 0 : f.a, b: f.b, p: f.p, lato: f.lato || 1, N: dim[3 - P.n[0] - P.r], quota: f.quota || 'serie', resto: !!f.resto, k }; }), scatole = lav.map(f => scatola(f, dim));
+  return { numero: 0, livello: 'osservazione', due: false, dim, lav, scatole, sbagliato: scatole, guasto: 0, assente: null, materiale: q.materiale || 'S235JR', nome: q.nome || 'Pezzo di prova', scala: q.scala || '1:1' };
+}
+export function valida(q) {                                          // testo se la modifica non si può fare
+  const i = daScheda(q); if (i.dim.some(d => d < 14 || d > 80)) return 'Il blocco non può essere così.'; for (const f of i.lav) { if (f.b < 2 || f.p < 1 || (f.tipo === 'cava' && f.a < 1)) return 'Più di così non si può.'; if (f.a + f.b > f.N - 1) return 'La lavorazione uscirebbe dal pezzo.'; if (f.p > i.dim[f.n[0]] - 2) return 'Così il pezzo si taglierebbe in due.'; }
+  return connesso({ dim: i.dim, tagli: i.scatole }) ? '' : 'Così il pezzo si dividerebbe in due.';
+}
+export function versoPer(inc, k, mezzo) { const f = inc.lav[k], b = inc.scatole[k], buona = r => { const m = aMacchina(b, inc.dim, r); return r[1][0] === f.n[0] && r[2][0] === f.r && Math.abs(m[1][1] - inc.dim[r[1][0]]) < 1e-6 && Math.abs(m[0][0] - f.a) < 1e-6; }; let R = DRITTO; for (const m of strada(DRITTO, buona)) R = MOSSE[m](R); return mezzo ? MOSSE.orario(MOSSE.orario(R)) : R; }
 // ---------- Macchina: la lavorazione va in alto, la fresa corre dal davanti verso il fondo, lo spostamento parte da sinistra
 export function taglio(dim, R, m, prog = 1) { const [W, H, Z] = dimMacchina(dim, R); return aPezzo([[m.S - m.fresa, m.S], [H - m.p, H + 1], [Z * (1 - prog) - (prog >= 1 ? 1 : 0), Z + 1]].map((q, k) => [Math.max(0, q[0]), Math.min([W, H, Z][k], q[1])]), dim, R); }
 export function impegno(dim, R, m, tagli) {                            // materiale davanti alla fresa: altezza e volume

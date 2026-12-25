@@ -1,0 +1,9 @@
+// Controlli sulle segnalazioni: node officina/test/segnala.test.mjs
+import { pulita, codice, estrai, messaggio, MAX } from '../js/segnala.js';
+let ok = 0, ko = 0; const v = (n, c) => { if (c) ok++; else { ko++; console.log('NO', n); } };
+const o = (id, x = {}, d = {}) => pulita({ id, quando: '2027-01-15 09:30', chi: 'studente', tipo: 'risultato', testo: 'Ho scritto 28 però “dà” errore 😀', dove: { missione: 'tre-viste', incarico: 7, livello: 'guidato', calcoli: [['S', '28 mm', 0]], ...d }, versione: 'x', ...x });
+const a = o('aaaaaaa1'), b = o('aaaaaaa2', {}, { verifica: 'abc.7.guidato.3.2' }); v('fuori dal compito va nelle lezioni', a.cartella === 'lezioni'); v('nel compito va nei compiti', b.cartella === 'compiti');
+const m = estrai('Prof, ecco\n' + messaggio([a, b]) + '\nciao'); v('andata e ritorno', m.buone.length === 2 && m.rotte === 0 && JSON.stringify(m.buone[0]) === JSON.stringify(a) && m.buone[1].cartella === 'compiti');
+v('codice spezzato su più righe', estrai(codice(a).replace(/(.{60})/g, '$1\n').replace('[[\n', '[[')).buone.length === 1); v('codice tagliato a metà', estrai(codice(a).slice(0, 90)).rotte === 1); v('codice rovinato', estrai('[[OM1.abc]]').rotte === 1); v('testo senza codici', estrai('ciao').buone.length === 0 && estrai('ciao').rotte === 0);
+v('chi manda non sceglie la cartella né l’esito', (x => x.cartella === 'lezioni' && x.stato === 'nuova' && x.nota === '')(estrai(codice({ ...a, cartella: 'compiti', stato: 'ragione', nota: 'x' })).buone[0])); v('testo troppo lungo tagliato', o('aaaaaaa3', { testo: 'x'.repeat(2000) }).testo.length === MAX); v('tipo inventato rifiutato', o('aaaaaaa4', { tipo: 'boh' }) === null); v('campi inventati scartati', !('nome' in o('aaaaaaa5', { nome: 'Mario' }, { nome: 'Mario' })) && !('nome' in o('aaaaaaa5', {}, { nome: 'Mario' }).dove)); v('id cattivo rifiutato', o('"><img>') === null);
+console.log(ok, 'superati,', ko, 'falliti'); process.exit(ko ? 1 : 0);
