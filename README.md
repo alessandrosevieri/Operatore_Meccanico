@@ -4,6 +4,14 @@ Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costru
 
 - [Il blocco in tre viste](officina/tre-viste.html): proiezioni ortogonali, linee, quote, fresatura di cave e gradini
 - [Il perno da misurare](officina/misura-perno.html): quote e scostamenti, calibro, micrometro, errori di misura, decisione sul pezzo
+- [La boccola in sezione](officina/boccola-sezione.html): sezioni, tratteggio, quote interne, barenatura al tornio
+- [La piastra da tracciare e forare](officina/piastra-forata.html): riferimenti, quote in parallelo e in catena, tracciatura, foratura
+- [Il foro filettato](officina/foro-filettato.html): filettature metriche, passo, preforo, maschiatura a mano
+- [L’albero e il suo foro](officina/accoppiamento.html): tolleranze ISO, gioco e interferenza, calibri passa e non passa
+- [La superficie finita](officina/superficie-finita.html): rugosità Ra, velocità di taglio, avanzamento, rugosimetro
+- [Il materiale giusto](officina/materiale-giusto.html): sigle dei materiali, densità, massa, magnete, durezza
+- [La barra da tagliare a misura](officina/barra-taglio.html): unità di misura, sovrametallo, numero di pezzi, segatrice
+- [Dal pezzo al disegno](officina/rilievo-pezzo.html): rilievo, tre viste, linee nascoste, scala, quote necessarie
 
 - [Cento lezioni guidate](lezioni.html): lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
@@ -30,7 +38,7 @@ Per pubblicare: *Settings → Pages → Deploy from a branch*, ramo `main`, cart
 Vale per tutte le modifiche, presenti e future. Nelle pagine degli studenti non ci sono pulsanti, collegamenti o testi che portano all’area docente. I link e i QR per gli studenti (lezioni, prove, verifiche, sfide, segnalazioni) non la indicano mai. In questo file non si scrive come aprirla.
 
 ## Correggere testi e valori
-Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`: `tre-viste-dati.js` e `misura-perno-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs` e `node officina/test/misura-perno.test.mjs`.
+Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`, un file per missione: `<nome>-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs`, `node officina/test/misura-perno.test.mjs` e `node officina/test/lavorazioni.test.mjs`, che prova le altre otto missioni.
 
 | File in `officina/js` | Contenuto |
 |---|---|
@@ -39,12 +47,29 @@ Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`: `tre-viste
 | `disegno/` | dal solido alle viste, quote e tavola in SVG |
 | `grafica/` | scene 3D |
 | `base.js` | motore comune: schede, calcoli, guida, verifica, sfida |
+| `kit.js` | parti comuni delle missioni dalla terza in poi: lettura del disegno, sicurezza, comandi, controllo |
 | `accesso.js`, `programma.js` | elenco delle lezioni e divisione per anno |
 
 ## Semplificazioni dichiarate
 **Il blocco in tre viste.** Giri e avanzamento sono già impostati. Il grezzo è già a misura. Cave e gradini attraversano tutto il pezzo e hanno il fondo a spigolo vivo. Le parallele sono già giuste e la morsa ben stretta tiene sempre. La profondità massima di una passata, metà del diametro, è un valore tipico: si confronta con il manuale. Le misure hanno piccoli scarti simulati, entro 0,03 mm. 
 
 **Il perno da misurare.** Si misura in un punto solo. Il pezzo è già sbavato e a 20 °C. L’errore di chi stringe troppo (0,1 mm con il calibro, 0,03 mm con il micrometro) e quello di un truciolo sotto il contatto (0,1 e 0,04 mm) sono valori tipici.
+
+**La boccola in sezione.** Durante la lavorazione il pezzo è trasparente. Giri e avanzamento sono già impostati e il foro passante c’è già. Gli scarti di misura sono simulati.
+
+**La piastra da tracciare e forare.** La punta scelta fora in una volta. I giri sono già impostati. La tolleranza di posizione è uguale per tutti i fori.
+
+**Il foro filettato.** Il blocchetto è mostrato tagliato a metà. Un solo maschio al posto della serie di tre. I giri senza scarico che spezzano il maschio sono un valore tipico.
+
+**L’albero e il suo foro.** Il foro è già buono e un solo albero su quattro è giusto. Lo sforzo della pressa è indicativo. Rugosità ed errori di forma non contano.
+
+**La superficie finita.** Il profilo è molto ingrandito. L’effetto dei giri sbagliati è un valore tipico. Una sola passata di finitura per superficie.
+
+**Il materiale giusto.** Densità e durezze sono valori tipici. In officina decide il certificato della barra. Il durometro è già tarato.
+
+**La barra da tagliare a misura.** La barra è mostrata più corta del vero. La velocità della lama è già impostata. La zona buona della pressione è indicativa. Il pezzetto dell’intestatura non conta nel calcolo.
+
+**Dal pezzo al disegno.** Il contorno d’ingombro è già disegnato. I punti da unire nascono dalle misure prese. Si sceglie quali quote servono, non dove metterle.
 
 La simulazione prepara al laboratorio, non sostituisce l’addestramento con il docente.
 

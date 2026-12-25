@@ -1,0 +1,12 @@
+import { Foglio } from './foglio.js';
+import { DATI as D } from '../missioni/boccola-sezione-dati.js';
+export function boccola(i, o = {}) {
+  const f = new Foglio(o), { d, D1, De, F, t, L, p, c } = i.v, x3 = L - p, R = [F, De, D1, d].map(x => x / 2), [rF, rE, r1, r0] = R, cx = L + 42 + rF, muro = s => [[0, s * rF], [t, s * rF], [t, s * rE], [L, s * rE], [L, s * r1], [x3, s * r1], [x3, s * r0], [0, s * r0]];
+  const fatta = !o.zone; if (fatta) { f.tratteggio('ts', muro(-1)); f.tratteggio('tg', muro(1)); } else { const z = o.let.z, zona = (k, pt) => { f.poli(z[k] ? 'su' : '', pt, true, `data-z="${k}" tabindex="0" role="button" aria-pressed="${!!z[k]}" aria-label="Zona ${k === 'su' ? 'in alto' : k === 'giu' ? 'in basso' : k === 'foro' ? 'centrale a sinistra' : 'centrale a destra'}"`); if (z[k]) f.tratteggio('z' + k, pt); }; zona('su', muro(-1)); zona('giu', muro(1)); zona('foro', [[0, -r0], [x3, -r0], [x3, r0], [0, r0]]); zona('largo', [[x3, -r1], [L, -r1], [L, r1], [x3, r1]]); }
+  for (const s of [-1, 1]) f.poli('gr', muro(s)); f.linea('gr', 0, -r0, 0, r0); f.linea('gr', x3, -r1, x3, r1); f.linea('gr', L, -r1, L, r1); f.linea('fi asse', -5, 0, L + 5, 0); f.testo('A–A', L / 2 + 4, -rF - 17, 'forte');
+  // vista da sinistra con la traccia
+  f.cerchio('gr', cx, 0, rF); f.cerchio('gr', cx, 0, r0); f.cerchio('tr', cx, 0, rE); f.cerchio('tr', cx, 0, r1); f.linea('fi asse', cx - rF - 4, 0, cx + rF + 4, 0); const y = rF + 7; f.linea('fi asse', cx, -y, cx, y);
+  f.gruppo('AA', [-1, 1].map(s => `<line class="taglio" x1="${cx}" y1="${s * y}" x2="${cx}" y2="${s * (y - 6)}"/><path d="M${cx} ${s * y} H${cx + 8}"/>${f.fr(cx + 8, s * y, 0)}<text x="${cx + 12}" y="${s * y + 2.2}">A</text>`).join(''), cx + 4, -y, 26, 11); f.centri.AA = [cx + 4, -y, 13, 6]; f.largo(cx, y + 4);
+  f.vert({ k: 'd', t: 'Ø' + d }, -r0, r0, -8, 0); f.vert({ k: 'F', t: 'Ø' + F }, -rF, rF, -21, 0); f.vert({ k: 'D1', t: 'Ø' + D1, es: D.tolD[0], ei: D.tolD[1] }, -r1, r1, L + 11, L); f.vert({ k: 'De', t: 'Ø' + De }, -rE, rE, L + 25, L);
+  if (i.due) f.oriz({ k: 'c', t: String(c) }, 0, x3, -rF - 8, -rF, -r1); else f.oriz({ k: 'p', t: String(p) }, x3, L, -rF - 8, -rE); f.oriz({ k: 't', t: String(t) }, 0, t, rF + 9, rF); f.oriz({ k: 'L', t: String(L) }, 0, L, rF + 21, rF, rE); f.cartiglio(i.nome, i.materiale, 'ISO 2768-m', L + 16, rF + 14); return f.fine('Disegno della boccola: sezione A–A e vista da sinistra');
+}

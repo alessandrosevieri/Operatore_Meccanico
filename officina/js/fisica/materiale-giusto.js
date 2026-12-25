@@ -1,0 +1,21 @@
+// Barre senza sigla: massa, magnete, durezza. Nessuna grafica. Misure in mm, masse in g.
+import { dado } from './casuale.js';
+import { DATI as D } from '../missioni/materiale-giusto-dati.js';
+const it = (x, d = 2) => x.toLocaleString('it-IT', { maximumFractionDigits: d, useGrouping: false }), SIM = [[0, 1, 2, 4], [0, 1, 2, 3], [1, 2, 3, 4], [6, 7, 3, 1]];
+export const mat_ = k => { const [sigla, nome, ro, mag, h0, h1, col] = D.materiali[k]; return { sigla, nome, ro, mag, h0, h1, col }; };
+export const volume = (d, L) => Math.PI * d * d / 4 * L / 1000;
+export function incarico(n, livello = 'guidato', due = false) {
+  const g = dado(n * 3361 + 17), mesc = v => { const o = [...v]; for (let k = o.length - 1; k > 0; k--) { const j = g.intero(0, k);[o[k], o[j]] = [o[j], o[k]]; } return o; }; let S; if (due) S = mesc(g.scegli(SIM)); else S = mesc([g.scegli([0, 1, 2]), g.scegli([3, 4]), 5, g.scegli([6, 7])]);
+  const mt = g.scegli(S), d = g.scegli([20, 25, 30, 35, 40]), L = g.scegli([60, 80, 100, 120]); return { numero: n, livello, due, nome: g.scegli(D.nomi), materiale: mat_(mt).sigla, mt, v: { d, L, sm: 1 }, barre: S.map(k => ({ k, m: Math.round(volume(d, L) * mat_(k).ro * (1 + g.intero(-3, 3) / 1000)), hb: g.intero(mat_(k).h0 + 3, mat_(k).h1 - 3) })), giusta: S.indexOf(mt) };
+}
+export const attesa = i => volume(i.v.d, i.v.L) * mat_(i.mt).ro;
+export const prove = (i, a) => { const b = i.barre[a], m = mat_(i.mt), M = attesa(i); return { massa: Math.abs(b.m - M) <= M * D.tollMassa, mag: mat_(b.k).mag === m.mag, dur: b.hb >= m.h0 && b.hb <= m.h1 }; };
+export function misure(i, a) { const b = i.barre[a], m = mat_(i.mt), M = attesa(i); return [{ t: 'Massa', con: 'Pesa', nom: M, es: M * D.tollMassa, ei: -M * D.tollMassa, v: b.m, un: 'g', mostra: b.m + ' g', dis: `circa ${it(M, 0)} g` }, { t: 'Magnete', con: 'Prova', nom: m.mag, es: 0, ei: 0, v: mat_(b.k).mag, mostra: mat_(b.k).mag ? 'attratta' : 'non attratta', dis: m.mag ? 'attratta' : 'non attratta' }, { t: 'Durezza', con: 'Prova', nom: (m.h0 + m.h1) / 2, es: (m.h1 - m.h0) / 2, ei: -(m.h1 - m.h0) / 2, v: b.hb, mostra: b.hb + ' HBW', dis: `${m.h0}–${m.h1} HBW` }]; }
+export function passi(i) {
+  const v = i.v, V = volume(v.d, v.L), m = mat_(i.mt), M = attesa(i); return [
+    { id: 'V', sim: 'V', luce: ['d', 'L'], nome: 'Volume della barra', serve: 'Quanti centimetri cubi di materiale ci sono?', un: ['cm³'], val: V, tol: .012, formule: [{ t: 'V = π · d² / 4 · L / 1000', ok: 1 }, { t: 'V = π · d² · L / 1000', no: 'L’area del cerchio con il diametro va divisa per 4.' }, { t: 'V = π · d · L / 1000', no: 'Questa è la superficie laterale, non il volume.' }], slot: [['d', 'd', 'd è il diametro della barra.'], ['L', 'L', 'L è la lunghezza della barra.']], alt: [[4 * V, 'Hai usato il diametro come raggio: dividi per 4.'], [1000 * V, 'Questi sono millimetri cubi: dividi per 1000.'], [Math.PI * v.d * v.L / 1000, 'Il diametro va al quadrato.']] },
+    { id: 'm', sim: 'm', luce: ['mat'], nome: `Massa se è ${m.sigla}`, serve: 'Quanto deve pesare la barra giusta?', un: ['g', 'kg'], val: M, tol: .012, formule: [{ t: 'm = V · ρ', ok: 1 }, { t: 'm = V / ρ', no: 'Più il materiale è denso, più pesa: si moltiplica.' }, { t: 'm = ρ / V', no: 'La densità dice quanti grammi ha ogni centimetro cubo.' }], slot: [['V', 'V', 'V è il volume calcolato prima.'], ['ρ', 'ro', 'ρ è la densità letta in tabella.']], alt: [[V / m.ro, 'Si moltiplica per la densità.'], [V * (m.ro === 2.7 ? 7.85 : 2.7), 'Hai usato la densità di un altro materiale.']] }];
+}
+export const gettoni = i => ({ ro: { nome: `densità ${mat_(i.mt).sigla}`, txt: it(mat_(i.mt).ro) + ' g/cm³' } });
+export const riassunto = i => `${i.nome} in ${i.materiale}, Ø${i.v.d} × ${i.v.L} mm, massa attesa ${it(attesa(i), 0)} g. Barre: ${i.barre.map((b, a) => `${a + 1} ${mat_(b.k).sigla}`).join(', ')}. Giusta: ${i.giusta + 1}.`;
+export function controlli(i) { const ok = i.barre.map((_, a) => { const p = prove(i, a); return p.massa && p.mag && p.dur; }), M = misure(i, i.giusta); return [['una sola barra passa le tre prove', ok.filter(Boolean).length === 1 && ok[i.giusta], JSON.stringify(i.barre)], ['misure nei limiti', M.every(q => q.v <= q.nom + q.es + 1e-9 && q.v >= q.nom + q.ei - 1e-9), JSON.stringify(M)], ['quattro diverse', new Set(i.barre.map(b => b.k)).size === 4]]; }

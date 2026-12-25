@@ -1,7 +1,15 @@
 // Quali lezioni vedono gli studenti: tutte, oppure solo quelle scritte nel link con cui sono entrati.
 export const LEZIONI = [
   { id: 'tre-viste', titolo: 'Il blocco in tre viste', sotto: 'Leggi il disegno, metti il pezzo in morsa e fresalo.', temi: 'Proiezioni ortogonali, linee, quote, fresatura', url: 'officina/tre-viste.html', guidate: 'lezioni.html' },
-  { id: 'misura-perno', titolo: 'Il perno da misurare', sotto: 'Trova le quote, misura il perno e decidi se va bene.', temi: 'Calibro, micrometro, scostamenti, tolleranze generali', url: 'officina/misura-perno.html' }
+  { id: 'misura-perno', titolo: 'Il perno da misurare', sotto: 'Trova le quote, misura il perno e decidi se va bene.', temi: 'Calibro, micrometro, scostamenti, tolleranze generali', url: 'officina/misura-perno.html' },
+  { id: 'boccola-sezione', titolo: 'La boccola in sezione', sotto: 'Taglia il pezzo per vederlo dentro, poi allarga il foro al tornio.', temi: 'Sezioni, tratteggio, quote interne, barenatura', url: 'officina/boccola-sezione.html' },
+  { id: 'piastra-forata', titolo: 'La piastra da tracciare e forare', sotto: 'Trova i centri dei fori, tracciali e fora la piastra.', temi: 'Quotatura, riferimenti, simmetria, tracciatura, foratura', url: 'officina/piastra-forata.html' },
+  { id: 'foro-filettato', titolo: 'Il foro filettato', sotto: 'Leggi la sigla, prepara il foro e filettalo a mano.', temi: 'Filettature metriche, passo, preforo, maschiatura', url: 'officina/foro-filettato.html' },
+  { id: 'accoppiamento', titolo: 'L’albero e il suo foro', sotto: 'Scegli l’albero giusto con i calibri e montalo.', temi: 'Tolleranze ISO, gioco, interferenza, passa e non passa', url: 'officina/accoppiamento.html' },
+  { id: 'superficie-finita', titolo: 'La superficie finita', sotto: 'Scegli giri e avanzamento per avere la rugosità del disegno.', temi: 'Rugosità Ra, velocità di taglio, avanzamento, rugosimetro', url: 'officina/superficie-finita.html' },
+  { id: 'materiale-giusto', titolo: 'Il materiale giusto', sotto: 'Quattro barre senza sigla: trova quella del disegno.', temi: 'Sigle dei materiali, densità, massa, durezza', url: 'officina/materiale-giusto.html' },
+  { id: 'barra-taglio', titolo: 'La barra da tagliare a misura', sotto: 'Calcola la lunghezza dello spezzone e taglialo alla segatrice.', temi: 'Unità di misura, equivalenze, sovrametallo, taglio', url: 'officina/barra-taglio.html' },
+  { id: 'rilievo-pezzo', titolo: 'Dal pezzo al disegno', sotto: 'Il disegno si è perso: misura il pezzo e rifallo.', temi: 'Rilievo, tre viste, linee nascoste, scala, quote', url: 'officina/rilievo-pezzo.html' }
 ];
 const Q = new URLSearchParams(location.search), noto = id => LEZIONI.some(l => l.id === id);
 // La scelta del docente viaggia nel link: «a.b_20270120» = la lezione a subito, la b dal 20 gennaio 2027.
