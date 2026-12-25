@@ -7,7 +7,7 @@ Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costru
 - [Cento lezioni guidate](lezioni.html): lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
 ## Lezioni guidate
-Nove argomenti e tre livelli. `officina/tre-viste.html?lezione=41` apre subito la lezione 41. `lezioni.html?n=3.7.12` mostra solo quelle tre: il link si prepara dalla pagina docente. La spunta compare quando i valori sono giusti. La conclusione si legge solo dopo avere scritto la propria. Le risposte restano nel browser solo finché la scheda è aperta: si stampano o si copiano.
+Nove argomenti e tre livelli. `officina/tre-viste.html?lezione=41` apre subito la lezione 41. `lezioni.html?n=3.7.12` mostra solo quelle tre. La spunta compare quando i valori sono giusti. La conclusione si legge solo dopo avere scritto la propria. Le risposte restano nel browser solo finché la scheda è aperta: si stampano o si copiano.
 
 Testi e valori sono in `officina/js/lezioni/tre-viste-lezioni.js`. Dopo una modifica: `node officina/test/lezioni.test.mjs`.
 
@@ -16,17 +16,17 @@ In ogni pagina c’è il pulsante «Segnala un problema», per studenti e docent
 - **Lezioni**: tutto quello che arriva fuori da una verifica
 - **Compiti**: solo quello che arriva da un link di tipo «Verifica»
 
-Non c’è un server: lo studente manda il testo al docente, che lo incolla in `docente.html`, sezione «Segnalazioni». Lì si vedono i risultati attesi, si segna l’esito e si scarica `segnalazioni-lezioni.json` o `segnalazioni-compiti.json`. Questi file non vanno mai messi nel repository, che è pubblico.
+Non c’è un server: lo studente manda il testo al docente, che lo raccoglie e lo divide nelle due cartelle. I file delle cartelle non vanno mai messi nel repository, che è pubblico.
 
 Codice in `officina/js/segnala.js`, controlli con `node officina/test/segnala.test.mjs`. Ogni pagina nuova deve chiamare `pulsante()`.
 
-## Decidere che cosa vedono gli studenti
-Tutto dalla pagina `docente.html`: si accendono le lezioni e si manda il link o il QR. La scelta è scritta nel link, quindi non serve toccare GitHub. Chi apre il sito senza link vede l’elenco di `lezioni-visibili.json`, di solito vuoto.
+## Che cosa vedono gli studenti
+Chi apre il sito vede tutte le lezioni, comprese quelle guidate. Una lezione nuova compare da sola quando si aggiunge a `LEZIONI` in `officina/js/accesso.js`. Chi apre un link con una scelta vede solo le lezioni scritte in quel link, anche con la data di apertura. La scelta vale per quel link: il browser non la ricorda.
 
 Per pubblicare: *Settings → Pages → Deploy from a branch*, ramo `main`, cartella `/ (root)`. Aprire i file con un doppio clic non basta: i moduli JavaScript funzionano solo da un indirizzo web.
 
-## Regola: l’area docente non si vede dalle pagine degli studenti
-Da mantenere in ogni modifica. La pagina studenti e le missioni non hanno pulsanti o collegamenti verso `docente.html`. I link e i QR per gli studenti (lezioni, prove, verifiche, sfide) non contengono mai `docente`. Il parametro `?docente` apre una missione al docente solo per quella visita: il browser non lo ricorda.
+## Regola: la vista studente non mostra mai l’area docente
+Vale per tutte le modifiche, presenti e future. Nelle pagine degli studenti non ci sono pulsanti, collegamenti o testi che portano all’area docente. I link e i QR per gli studenti (lezioni, prove, verifiche, sfide, segnalazioni) non la indicano mai. In questo file non si scrive come aprirla.
 
 ## Correggere testi e valori
 Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/tre-viste-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs`.

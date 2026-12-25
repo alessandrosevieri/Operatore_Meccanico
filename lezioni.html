@@ -7,13 +7,16 @@ html,body{overflow:auto;height:auto}main{max-width:980px;margin:0 auto;padding:1
 </style></head><body><main><h1>Lezioni guidate</h1><p>Apri una lezione, imposta i valori, guarda e rispondi. Poi cambia una cosa sola e riprova.</p>
 <div class="filtri" id="filtri"><label>Argomento<select class="campo" id="arg"></select></label><label>Difficoltà<select class="campo" id="liv"><option value="0">Tutte</option><option value="1">Facile</option><option value="2">Media</option><option value="3">Difficile</option></select></label><label>Numero<input class="campo" id="num" inputmode="numeric" maxlength="3" autocomplete="off"></label></div><div id="elenco" aria-live="polite"></div></main>
 <script type="module">
+import { visibili, coda } from './officina/js/accesso.js';
 import { LEZIONI, ARGOMENTI } from './officina/js/lezioni/tre-viste-lezioni.js';
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), scelte = (Q.get('n') || '').split('.').map(Number).filter(n => LEZIONI.some(l => l.n === n)), LIV = ['', 'facile', 'media', 'difficile'];
-$('#arg').innerHTML = '<option value="">Tutti</option>' + ARGOMENTI.map(a => `<option>${a}</option>`).join(''); $('#num').placeholder = `da 1 a ${LEZIONI.length}`; if (scelte.length) { $('#filtri').hidden = true; $('main>p').textContent = 'Le lezioni scelte dal docente. Fanne una alla volta.'; }
+const chiuse = !scelte.length && !visibili().includes('tre-viste');
+$('#arg').innerHTML = '<option value="">Tutti</option>' + ARGOMENTI.map(a => `<option>${a}</option>`).join(''); $('#num').placeholder = `da 1 a ${LEZIONI.length}`; if (scelte.length) { $('#filtri').hidden = true; $('main>p').textContent = 'Le lezioni scelte per te. Fanne una alla volta.'; }
 function mostra() {
-  const a = $('#arg').value, l = +$('#liv').value, n = parseInt($('#num').value), D = (scelte.length ? scelte.map(k => LEZIONI.find(x => x.n === k)) : LEZIONI).filter(x => n ? x.n === n : (!a || x.tema === a) && (!l || x.liv === l)), riga = x => `<a href="officina/tre-viste.html?lezione=${x.n}${scelte.length ? '&elenco=' + scelte.join('.') : ''}"><b>${x.n}. ${x.t}</b><small>${LIV[x.liv]}, circa ${x.min} minuti</small></a>`;
+  const a = $('#arg').value, l = +$('#liv').value, n = parseInt($('#num').value), D = (scelte.length ? scelte.map(k => LEZIONI.find(x => x.n === k)) : LEZIONI).filter(x => n ? x.n === n : (!a || x.tema === a) && (!l || x.liv === l)), riga = x => `<a href="officina/tre-viste.html?lezione=${x.n}${scelte.length ? '&elenco=' + scelte.join('.') : coda().replace('?', '&')}"><b>${x.n}. ${x.t}</b><small>${LIV[x.liv]}, circa ${x.min} minuti</small></a>`;
   $('#elenco').innerHTML = (scelte.length ? `<div class="lista" style="margin-top:14px">${D.map(riga).join('')}</div>` : ARGOMENTI.map(t => { const X = D.filter(x => x.tema === t); return X.length ? `<h2>${t}</h2><div class="lista">${X.map(riga).join('')}</div>` : ''; }).join('')) || '<p style="margin-top:16px">Nessuna lezione con questa scelta.</p>';
 }
 for (const q of ['#arg', '#liv', '#num']) $(q).addEventListener('input', mostra); mostra();
+if (chiuse) { $('#filtri').hidden = true; $('main>p').textContent = 'Queste lezioni non sono ancora aperte.'; $('#elenco').innerHTML = ''; }
 import { pulsante } from './officina/js/segnala.js'; pulsante(() => ({ pagina: 'elenco lezioni guidate' }));
 </script></body></html>

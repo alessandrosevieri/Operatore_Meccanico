@@ -1,6 +1,6 @@
 // Base comune delle missioni in cui si costruisce un pezzo: schede, calcoli, «Adesso», aiuti, punteggio, verifica, sfida, ripresa.
 // Ogni missione passa un oggetto M con i suoi dati, la sua fisica, la sua scena e i suoi gesti.
-import { consenti } from './accesso.js';
+import { consenti, coda } from './accesso.js';
 import { Palco } from './grafica/palco.js';
 import { controlla } from './conti.js';
 import { nuove, sbaglio, persi, indice, elenco, regole, esitoVerifica } from './punteggio.js';
@@ -86,7 +86,7 @@ export async function missione(M) {
   function scheda() { const v = x => (x || '').trim(); return { righe: esp.tappe.map(([, t], k) => [nomeT(k), t, [1, 3, 4].includes(k) ? v(RIS[k]) : null]), concl: RIS.vista ? esp.concl : '' }; }
   const lezione = {
     imposta() { M.imposta(C, meta(S.tappa)); }, reset() { const { tappa, oltre } = S; nuovaLezione(); Object.assign(S, { tappa, oltre }); salva(); disegna(); avvisa('Tutto com’era all’inizio della lezione.', 2200); },
-    controlla() { if ((RIS[S.tappa] || '').trim().length < MIN) { avvisa('Prima scrivi la tua conclusione. Bastano poche parole.'); $('#risp').focus(); return; } RIS.vista = true; salvaR(); Su.ok(); mostraTappa(); }, poi() { location.href = '../lezioni.html' + (Q.get('elenco') ? '?n=' + Q.get('elenco').replace(/[^\d.]/g, '') : ''); },
+    controlla() { if ((RIS[S.tappa] || '').trim().length < MIN) { avvisa('Prima scrivi la tua conclusione. Bastano poche parole.'); $('#risp').focus(); return; } RIS.vista = true; salvaR(); Su.ok(); mostraTappa(); }, poi() { location.href = '../lezioni.html' + (Q.get('elenco') ? '?n=' + Q.get('elenco').replace(/[^\d.]/g, '') : coda()); },
     async copia() { const z = scheda(), t = [`Operatore meccanico, lezione ${esp.n}: ${esp.t}`, '', ...z.righe.flatMap(([a, b, c]) => [`${a}: ${b}`, ...(c === null ? [] : [c || '(nessuna risposta)']), '']), ...(z.concl ? [`Conclusione letta dopo avere risposto: ${z.concl}`] : [])].join('\n'); try { await navigator.clipboard.writeText(t); avvisa('Testo copiato: ora puoi incollarlo in un documento.'); } catch { foglio(`<h2>Copia il testo</h2><textarea class="campo" style="height:50vh" readonly>${esc(t)}</textarea>`); } },
     stampa() { const z = scheda(); $('#scheda')?.remove(); const d = document.createElement('div'); d.id = 'scheda'; d.innerHTML = `<p>Nome ______________________________ &nbsp; Classe __________ &nbsp; Data __________</p><h2>Lezione ${esp.n}. ${esp.t}</h2><div class="dis">${M.figura(C)}</div>${z.righe.map(([a, b, c]) => `<h3>${a}</h3><p>${esc(b)}</p>${c === null ? '' : c ? `<p class="risp">${esc(c)}</p>` : '<p class="vuota"></p><p class="vuota"></p>'}`).join('')}${z.concl ? `<p><b>Conclusione, letta dopo avere risposto.</b> ${esc(z.concl)}</p>` : ''}`; document.body.append(d); window.print(); }
   };
@@ -120,7 +120,7 @@ export async function missione(M) {
   const azioni = {
     altro() { chiudi(); sfida = null; docente = false; nuovo(caso(), memo.leggi('livello', 'osservazione')); }, daccapo() { if (S.ver) return; chiudi(); if (S.esp) { for (const k in RIS) delete RIS[k]; salvaR(); nuovaLezione(); return; } nuovo(S.n, S.liv, { due: S.due, max: S.max }); }, migliora() { nuovo(S.n, S.liv, { due: true, max: S.max }); }, avanti() { const q = L.findIndex(p => !fatto(p.id)); if (q >= 0) S.passo = q; S.posto = null; salva(); disegna(); },
     sfida: apriSfida, punti: () => foglio(regole(S.ver)), scopo: () => foglio(`<h2>A che cosa serve</h2><p>${SCOPO.breve.replace('Scopo: ', '').replace(/^./, c => c.toUpperCase())}</p><h3>Alla fine saprai</h3><ul>${SCOPO.saprai.map(x => `<li>${x}</li>`).join('')}</ul><h3>Argomenti</h3><p>${SCOPO.argomenti}</p><h3>Che cosa serve prima</h3><p>${SCOPO.prima}</p><p class="tenue">Prepara al laboratorio, non sostituisce l’addestramento con il docente.</p>`),
-    schede: () => foglio(`<h2>Schede tecniche</h2>${SCHEDE.map(s => `<details><summary>${s.t}</summary><p>${s.d}</p>${s.f ? `<p class="formula">${s.f}</p>` : ''}</details>`).join('')}`), casa: () => { location.href = '../'; }
+    schede: () => foglio(`<h2>Schede tecniche</h2>${SCHEDE.map(s => `<details><summary>${s.t}</summary><p>${s.d}</p>${s.f ? `<p class="formula">${s.f}</p>` : ''}</details>`).join('')}`), casa: () => { location.href = '../' + coda(); }
   };
   function clic(e) {
     const b = e.target.closest('button'); if (!b || b.disabled) return; sveglia(); const d = b.dataset;
