@@ -36,7 +36,11 @@ In ogni pagina c’è il pulsante «Segnala un problema», per studenti e docent
 - **Lezioni**: tutto quello che arriva fuori da una verifica
 - **Compiti**: solo quello che arriva da un link di tipo «Verifica»
 
-Non c’è un server: lo studente manda il testo al docente, che lo raccoglie e lo divide nelle due cartelle. I file delle cartelle non vanno mai messi nel repository, che è pubblico.
+Ogni segnalazione parte da sola verso un foglio Google di chi cura il sito, che ha una scheda per cartella. Se manca la rete resta sul dispositivo e riparte alla visita dopo. I doppioni vengono scartati.
+
+Il **codice del caso** dice il punto preciso ed è uguale per tutte le segnalazioni nate lì: `FILETTO-0042-GUIDATO-LAVORA` è il foro filettato, incarico 42, calcolo guidato, fase «Lavora»; `TREVISTE-L064-P3` è la lezione guidata 64, passo 3.
+
+L’indirizzo del foglio è nel codice: serve solo ad aggiungere righe, non a leggerle. Una segnalazione non cambia mai il sito da sola: decide chi cura il sito. Il contenuto del foglio non va mai messo nel repository, che è pubblico.
 
 Codice in `officina/js/segnala.js`, controlli con `node officina/test/segnala.test.mjs`. Ogni pagina nuova deve chiamare `pulsante()`.
 
@@ -86,6 +90,6 @@ Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`, un file pe
 La simulazione prepara al laboratorio, non sostituisce l’addestramento con il docente.
 
 ## Dati e privacy
-Nessun server e nessun account. Sul dispositivo restano solo livello, lavori fatti, soprannome facoltativo e segnalazioni scritte. Il punteggio nel link di una sfida si può falsificare: va bene per giocare, non per i voti.
+Nessun account per chi usa il sito. L’unica cosa che esce dal dispositivo è una segnalazione, quando qualcuno preme «Invia»: contiene il testo scritto e il punto del lavoro, senza nome. Arriva in un foglio Google. Sul dispositivo restano solo livello, lavori fatti, soprannome facoltativo e segnalazioni scritte. Il punteggio nel link di una sfida si può falsificare: va bene per giocare, non per i voti.
 
 Grafica: [Three.js](https://threejs.org), licenza MIT, in `officina/js/vendor`.
