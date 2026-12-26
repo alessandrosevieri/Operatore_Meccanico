@@ -6,8 +6,12 @@ import { vicina } from './disegno/foglio.js';
 import { THREE } from './grafica/utili.js';
 export { $, num, Su, avvisa, foglio, motore, sbaglio, dito, THREE };
 export const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), piccolo = () => $('.scena').clientWidth < 640, z2 = x => num(x, 2), limita = (x, a, b) => Math.max(a, Math.min(b, x));
-const lun = (d, d1) => Math.abs(d) !== d1 && num(Math.abs(d), d % 1 ? 1 : 0).length > 1 ? 'class="lun" ' : '';
-export const passo = (k, t, v, d1 = 1, d2 = 5, bl = false, sotto = '') => `<div class="riga"><span><b>${t}</b>${sotto ? `<small>${sotto}</small>` : ''}</span><div class="passo">${[-d2, -d1].map(d => `<button data-sposta="${k}" data-d="${d}" ${lun(d, d1)}${bl ? 'disabled' : ''} aria-label="meno ${num(-d, d % 1 ? 1 : 0)}, ${t}">${d === -d1 ? '−' : '−' + num(-d, d % 1 ? 1 : 0)}</button>`).join('')}<output>${v}</output>${[d1, d2].map(d => `<button data-sposta="${k}" data-d="${d}" ${lun(d, d1)}${bl ? 'disabled' : ''} aria-label="più ${num(d, d % 1 ? 1 : 0)}, ${t}">${d === d1 ? '+' : '+' + num(d, d % 1 ? 1 : 0)}</button>`).join('')}</div></div>`;
+// cifre dopo la virgola da mostrare sui pulsanti
+const dec = d => d % 1 ? (String(Math.abs(+d.toFixed(3))).split('.')[1] || '0').length : 0;
+const lun = (d, d1) => Math.abs(d) !== d1 && num(Math.abs(d), dec(d)).length > 1 ? 'class="lun" ' : '';
+export const passo = (k, t, v, d1 = 1, d2 = 5, bl = false, sotto = '') => `<div class="riga"><span><b>${t}</b>${sotto ? `<small>${sotto}</small>` : ''}</span><div class="passo">${[-d2, -d1].map(d => `<button data-sposta="${k}" data-d="${d}" ${lun(d, d1)}${bl ? 'disabled' : ''} aria-label="meno ${num(-d, dec(d))}, ${t}">${d === -d1 ? '−' : '−' + num(-d, dec(d))}</button>`).join('')}<output>${v}</output>${[d1, d2].map(d => `<button data-sposta="${k}" data-d="${d}" ${lun(d, d1)}${bl ? 'disabled' : ''} aria-label="più ${num(d, dec(d))}, ${t}">${d === d1 ? '+' : '+' + num(d, dec(d))}</button>`).join('')}</div></div>`;
+// Pulsante da premere per avvicinarsi a un valore: P sono i passi disponibili, dal più piccolo
+export const mossa = (C, k, d, P) => { const x = P.filter(p => p <= Math.abs(d) + 1e-6).at(-1) ?? P[0]; return C.oss() ? [`[data-sposta=${k}][data-d="${x * Math.sign(d)}"]`] : [`[data-sposta=${k}]`]; };
 export const leve = (...L) => `<div class="leve" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(([k, t, s = 'premi una volta', bl]) => `<button data-tieni="${k}" ${bl ? 'disabled' : ''}>${t}<small>${s}</small></button>`).join('')}</div>`;
 export const tasto = (az, t, cl = 'secondario', bl = false) => `<button class="${cl}" data-az="${az}" ${bl ? 'disabled' : ''}>${t}</button>`;
 export const scelta = (k, L, ora, bl) => `<div class="scelta" role="group">${L.map(([v, t, s = '']) => `<button data-${k}="${v}" aria-pressed="${String(ora) === String(v)}" ${bl ? 'disabled' : ''}><b>${t}</b>${s}</button>`).join('')}</div>`;

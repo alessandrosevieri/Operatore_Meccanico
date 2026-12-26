@@ -22,7 +22,16 @@ Secondo anno:
 - [L’albero che oscilla](officina/albero-oscillante.html): tolleranza di oscillazione, comparatore, eccentricità, raddrizzatura
 - [Dal disegno al ciclo](officina/ciclo-lavoro.html): ordine delle fasi, giri, passate, tempi, lotto
 
-- [250 lezioni guidate](lezioni.html), cento sul blocco in tre viste e dieci per ogni altra missione: lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
+Terzo anno:
+- [La vite al tornio](officina/vite-tornio.html): sigla, profondità, avanzamento, due principi, anelli di controllo
+- [I fori sulla flangia](officina/flangia-forata.html): fori in cerchio, seno e coseno, coordinate con il segno, visualizzatore
+- [Il programma del tornio](officina/cnc-tornio.html): linguaggio ISO, G00 e G01, coordinate assolute, prova grafica
+- [Lo zero del pezzo](officina/zero-pezzo.html): zero macchina e zero pezzo, G54, tastatore, blocchetto
+- [La piastra rettificata](officina/rettifica-piana.html): millesimi, passate, velocità della mola, passate a zero
+- [Il gruppo da montare](officina/gruppo-montato.html): disegno d’insieme, catena di quote, rasamento, montaggio a caldo
+- [Il controllo della serie](officina/carta-controllo.html): campione, media, carta di controllo, correttore
+
+- [320 lezioni guidate](lezioni.html), cento sul blocco in tre viste e dieci per ogni altra missione: lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
 ## Come è fatta ogni lezione
 Vale per le missioni e per le lezioni guidate.

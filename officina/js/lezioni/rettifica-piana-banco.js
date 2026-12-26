@@ -1,0 +1,9 @@
+// Banco di prova della rettifica: materiale, facce e mola cambiano passate e velocità.
+import { perFaccia, passate, bordo } from '../fisica/rettifica-piana.js';
+export const BASE = { z: .12, D: 200, n: 2850, due: false }, it = (x, c = 3) => x.toLocaleString('it-IT', { maximumFractionDigits: c, useGrouping: false }), f3 = x => x.toFixed(3).replace('.', ',');
+export const PRONTA = { mola: false, bloccato: true, occhiali: true, riparo: true };
+export const PAR = { z: { t: 'Materiale in più, mm', d: [.02, .04] }, D: { t: 'Diametro della mola, mm', lista: [180, 200, 250] }, n: { t: 'Giri della mola', lista: [1450, 2850, 3600] }, due: { si: 'Rettifica una faccia sola', no: 'Rettifica tutte e due le facce' } };
+export const daScheda = q => { const v = { ...BASE, ...q }, z = Math.round(v.z * 1000) / 1000; return { numero: 0, livello: 'osservazione', due: !!v.due, nome: 'Piastra di prova', materiale: 'C45 temprato', z, v: { s: 10, m: Math.round((10 + z) * 1000) / 1000, L: 100, B: 50 }, mola: [v.D, v.n] }; };
+export const valida = q => { const v = { ...BASE, ...q }; return v.z < .039 || v.z > .3 ? 'Il materiale di prova va da 0,04 a 0,3 mm.' : ''; };
+export const STATI = { una: S => S.prova >= 1, tre: S => S.prova >= 3, quota: S => S.let.k >= 1, scelta: S => S.let.k >= 2, negata: S => S.negata > 0, parte: S => S.m.gira || S.passe > 0, sceso: S => (S.m.gira && S.m.inc === .02) || S.passe > 0, passata: S => S.passe >= 1, otto: S => S.passe >= 8, nove: S => S.passe >= 9, misurato: S => !!S.mis[0] && !!S.mis[1] || !!S.giud, giudicato: S => !!S.giud };
+export const letture = i => [['m', 'Spessore di partenza', f3(i.v.m) + ' mm'], ['z', i.due ? 'Da togliere su ogni faccia' : 'Da togliere', it(perFaccia(i)) + ' mm'], ['i', 'Passate da 0,02', String(passate(i))], ['v', 'Velocità del bordo', it(bordo(i), 1) + ' m/s'], ['max', 'Massimo scritto sulla mola', '35 m/s']];

@@ -1,0 +1,9 @@
+import { Foglio, it } from './foglio.js';
+import { tutti, angolo } from '../fisica/flangia-forata.js';
+export function flangia(i, o = {}) {
+  const f = new Foglio(o), { N, a0, Dc, De, Df, Di, s } = i.v, R = De / 2, S = .7, k = x => x * S; f.cerchio('gr', 0, 0, k(R)); f.cerchio('gr', 0, 0, k(Di / 2)); f.cerchio('fi asse', 0, 0, k(Dc / 2)); f.linea('fi asse', -k(R) - 5, 0, k(R) + 5, 0); f.linea('fi asse', 0, -k(R) - 5, 0, k(R) + 5);
+  tutti(i).forEach(([x, y], n) => { f.cerchio('gr', k(x), -k(y), k(Df / 2)); const a = angolo(i, n) * Math.PI / 180; f.linea('fi asse', k(x) - 5 * Math.cos(a), -k(y) + 5 * Math.sin(a), k(x) + 5 * Math.cos(a), -k(y) - 5 * Math.sin(a)); f.testo(n + 1, k(x * .8) , -k(y * .8) + 2, '', 0, 5); });
+  const [x, y] = tutti(i)[N > 4 ? N - 1 : N - 1], tx = k(R) + 26, ty = k(R) * .72; f.richiamo({ k: 'Dc', t: 'Ø' + it(Dc) }, k(Dc / 2) * Math.cos(2.36), -k(Dc / 2) * Math.sin(2.36), -k(R) - 16, -k(R) * .86); f.richiamo({ k: 'Nf', t: `${N} fori Ø${it(Df)}` }, k(x), -k(y), tx, ty); f.vert({ k: 'De', t: 'Ø' + it(De) }, -k(R), k(R), -k(R) - 20, 0);
+  if (i.due) { const r = k(R) + 4, a = a0 * Math.PI / 180, px = r * Math.cos(a), py = -r * Math.sin(a); f.testi.a0 = a0 + '°'; f.gruppo('a0', `<path d="M0 0 L${px * 1.08} ${py * 1.08}" class="asse"/><path d="M${r} 0 A${r} ${r} 0 0 0 ${px} ${py}" style="fill:none"/>${f.num({ k: 'a0', t: a0 + '°' }, (r + 9) * Math.cos(a / 2), -(r + 9) * Math.sin(a / 2) + 2, 0)}`, (r + 9) * Math.cos(a / 2), -(r + 9) * Math.sin(a / 2), 17, 12); }
+  const X = k(R) + (i.due ? 60 : 52); f.poli('gr', [[X, -k(R)], [X + k(s), -k(R)], [X + k(s), k(R)], [X, k(R)]]); f.linea('fi asse', X - 4, 0, X + k(s) + 4, 0); f.oriz({ k: 's', t: it(s) }, X, X + k(s), -k(R) - 8, -k(R)); f.cartiglio(i.nome, i.materiale, 'ISO 2768-m', -10, k(R) + 10, '1:1,5'); return f.fine('Disegno della flangia con i fori in cerchio');
+}

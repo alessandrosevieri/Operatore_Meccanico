@@ -109,5 +109,47 @@ export const MISSIONI = {
     ['Hai messo in ordine le fasi.', 'Ogni fase ha bisogno di qualcosa che è stato fatto prima.', 'Con l’ordine sbagliato una fase cancella l’altra.'],
     ['Hai calcolato giri, passate e tempi.', 'Il tempo dipende da lunghezza, avanzamento, giri e passate.', 'Se conti una passata sola, il preventivo è sbagliato.', 1],
     ['Hai eseguito il ciclo con l’utensile giusto in ogni fase.', 'La placchetta robusta sgrossa, quella affilata finisce.', 'Senza sovrametallo per spianare, il pezzo viene corto.'],
-    ['Hai misurato diametro e lunghezze.', 'Se una misura è fuori, il ciclo dice quale fase ripetere.', 'Non si passa al pezzo dopo senza avere controllato il primo.']] }
+    ['Hai misurato diametro e lunghezze.', 'Se una misura è fuori, il ciclo dice quale fase ripetere.', 'Non si passa al pezzo dopo senza avere controllato il primo.']] },
+  'vite-tornio': { vedi: 'Un pezzo nel tornio e un utensile a punta. Il carro si muove insieme al mandrino.', capire: 'Perché un filetto nasce da due movimenti legati e come si arriva alla profondità giusta.', serve: 'Viti di manovra, tiranti e perni filettati si fanno al tornio quando la misura non esiste in commercio.', passi: [
+    ['Hai letto la sigla: diametro e passo.', 'Il passo decide tutto: avanzamento e profondità.', 'Se scambi passo e avanzamento, la vite non entra in nessun dado.'],
+    ['Hai calcolato profondità, giri e passate.', 'Il filetto è a triangolo: più è fondo, più l’utensile taglia largo.', 'Entrare tutto in una volta spezza la punta.', 1],
+    ['Hai scelto avanzamento, utensile e giri.', 'La vite madre lega il carro al mandrino.', 'Con troppi giri l’utensile urta la testa prima che tu lo fermi.'],
+    ['Hai filettato entrando poco alla volta.', 'Ogni passata ricade nello stesso solco.', 'Se cambi avanzamento a metà lavoro, il solco si rovina.'],
+    ['Hai provato contafiletti e anelli.', 'Il «passa» controlla che entri, il «non passa» che non balli.', 'Una vite che entra troppo facile può strapparsi sotto carico.']] },
+  'flangia-forata': { vedi: 'Due flange che devono combaciare. Una ha un foro spostato.', capire: 'Come si passa da «sei fori in cerchio» alle posizioni che servono alla macchina.', serve: 'Flange, coperchi e mozzi si fissano con viti in cerchio. Se un foro è fuori posto il montaggio si ferma.', passi: [
+    ['Hai letto diametro della circonferenza e numero di fori.', 'Una quota sola vale per tutti i fori.', 'Se usi il diametro esterno, i fori finiscono sul bordo.'],
+    ['Hai trovato l’angolo e poi X e Y.', 'La macchina non conosce gli angoli: si muove in due direzioni.', 'La calcolatrice in radianti dà numeri senza senso.', 1],
+    ['Hai preso lo zero al centro.', 'Tutte le posizioni partono da lì.', 'Uno zero spostato sposta tutti i fori insieme.'],
+    ['Hai forato cambiando solo i segni.', 'I fori sono simmetrici: i numeri si ripetono.', 'Un segno sbagliato manda il foro dalla parte opposta.'],
+    ['Hai contato i fori e misurato le distanze.', 'Se tutte le distanze sono uguali, il cerchio è diviso bene.', 'Un foro sbagliato non si tappa: la flangia è persa.']] },
+  'cnc-tornio': { vedi: 'Un tornio CNC con il pezzo già sgrossato. La punta si muove da sola, seguendo un programma.', capire: 'Come si trasforma un disegno in una lista di punti che la macchina può seguire.', serve: 'In officina la maggior parte dei pezzi in serie nasce così. Chi sa leggere un programma sa trovarne gli errori.', passi: [
+    ['Hai letto diametri, lunghezze e smusso.', 'Il programma vuole coordinate, non quote qualsiasi.', 'Le quote in catena non si scrivono così come sono.'],
+    ['Hai calcolato X, Z, giri e avanzamento.', 'Tutti i punti partono dallo stesso zero, sulla faccia.', 'Un segno meno dimenticato porta la punta dalla parte opposta.', 1],
+    ['Hai scritto il profilo riga per riga.', 'Ogni riga dice dove arriva la punta.', 'Un G00 al posto di G01 dentro il pezzo rompe la placchetta.'],
+    ['Hai fatto la prova grafica e poi il ciclo.', 'Sullo schermo un errore non costa niente.', 'Avviare senza provare può danneggiare la macchina.'],
+    ['Hai misurato il pezzo.', 'Ogni misura corrisponde a una riga del programma.', 'Se il programma è sbagliato, tutti i pezzi della serie sono sbagliati.']] },
+  'zero-pezzo': { vedi: 'Una piastra nella morsa di una fresatrice CNC. Il programma è lo stesso di ieri, il pezzo si è spostato.', capire: 'Perché un programma giusto può fare un foro sbagliato e come si dice alla macchina dov’è il pezzo.', serve: 'Ogni volta che si monta un pezzo si prende lo zero. È l’operazione che fa risparmiare o buttare più materiale.', passi: [
+    ['Hai trovato sul disegno lo zero e le quote del foro.', 'Lo zero va dove partono le quote.', 'Se scegli un altro punto, tutte le lavorazioni si spostano.'],
+    ['Hai toccato i lati e il blocchetto.', 'Il tastatore dà una posizione che la macchina sa leggere.', 'Un truciolo fra tastatore e pezzo falsa la lettura.'],
+    ['Hai calcolato X, Y e Z dell’origine.', 'La macchina legge il centro della sfera e la cima del blocchetto.', 'Con le quote negative è facile sbagliare verso.', 1],
+    ['Hai scritto G54 e lanciato il ciclo.', 'Il programma ora parte dal punto giusto.', 'Uno zero di Z troppo basso manda l’utensile contro il pezzo.'],
+    ['Hai misurato la posizione del foro.', 'Lo spostamento del foro dice quale zero era sbagliato.', 'Il primo pezzo si misura sempre, prima di continuare la serie.']] },
+  'rettifica-piana': { vedi: 'Una rettificatrice: la mola gira ferma sul posto, la tavola porta il pezzo avanti e indietro.', capire: 'Come si arriva a una misura di pochi millesimi, quando la macchina stessa si flette.', serve: 'Piani di riscontro, guide e pezzi temprati si finiscono così. L’utensile normale non basta.', passi: [
+    ['Hai letto tolleranza e rugosità.', 'Cinque millesimi sono un decimo di un foglio di carta sottile.', 'Se le facce sono due, il materiale si divide.'],
+    ['Hai calcolato materiale, passate e velocità della mola.', 'Si scende poco per volta, e l’ultimo centesimo si tiene da parte.', 'Una mola oltre la sua velocità può scoppiare.', 1],
+    ['Hai provato la mola, acceso il magnete e aperto l’acqua.', 'Mola sana, pezzo fermo e poco calore: sono le tre condizioni.', 'Una crepa nella mola non sempre si vede: si sente.'],
+    ['Hai fatto le passate e poi quelle a zero.', 'La macchina cede e poi torna: le passate a zero tolgono il resto.', 'Se ti fermi prima, il pezzo è più spesso di quanto credi.'],
+    ['Hai misurato e guardato la superficie.', 'Contano i millesimi e il colore: una macchia scura è una bruciatura.', 'Un pezzo caldo sembra più spesso. Si misura freddo.']] },
+  'gruppo-montato': { vedi: 'Un albero e un cuscinetto con il foro un po’ più piccolo.', capire: 'Come si monta un pezzo che da freddo non entra e come si lascia il gioco giusto.', serve: 'I pezzi lavorati bene vanno anche montati bene. Un cuscinetto montato male dura poche ore.', passi: [
+    ['Hai letto il disegno d’insieme.', 'I numeri dicono quali pezzi servono e dove stanno.', 'Un pezzo dimenticato si scopre quando è tutto montato.'],
+    ['Hai fatto la catena delle quote e trovato il rasamento.', 'Lo spazio che avanza dipende da tutti i pezzi in fila.', 'Senza gioco, il cuscinetto si blocca appena si scalda.', 1],
+    ['Hai calcolato la temperatura e scaldato.', 'Il foro si allarga quanto basta per scivolare.', 'Sopra 110 °C il cuscinetto è da buttare.'],
+    ['Hai montato i pezzi in ordine.', 'Ogni pezzo chiude la strada a quello dopo.', 'A martellate sulle sfere si rovinano le piste.'],
+    ['Hai controllato gioco e rotazione.', 'Il comparatore dice se il rasamento era giusto.', 'Un gioco sbagliato si corregge subito, non quando la macchina è chiusa.']] },
+  'carta-controllo': { vedi: 'Una vaschetta con i pezzi di una serie e una carta con i limiti.', capire: 'Come si capisce, da pochi pezzi, che la macchina sta per sbagliare.', serve: 'Nelle serie non si misura tutto. Chi segue la macchina deve accorgersi della tendenza prima dello scarto.', passi: [
+    ['Hai letto quota e tolleranza.', 'La tolleranza giudica i pezzi, i limiti di controllo avvisano te.', 'Se aspetti il primo pezzo fuori, è già tardi.'],
+    ['Hai calcolato media, campo e correzione.', 'La media dice dove lavora la macchina, il campo quanto varia.', 'Una correzione con il segno sbagliato raddoppia l’errore.', 1],
+    ['Hai preso un campione ogni ora e segnato il punto.', 'Una fila di punti fa vedere la tendenza.', 'Un punto non segnato è un’ora senza controllo.'],
+    ['Hai deciso se correggere o no.', 'Si interviene solo quando il punto passa il limite.', 'Ritoccare sempre fa ballare la serie.'],
+    ['Hai contato i pezzi fuori e riletto la carta.', 'La carta resta: dimostra come è andata la produzione.', 'Pochi pezzi fuori obbligano a misurarli tutti.']] }
 };
