@@ -1,5 +1,6 @@
 // Pezzi comuni delle missioni in cui lo studente esegue una lavorazione: lettura del disegno, sicurezza, misure, giudizio.
 // Ogni missione passa Z: dati, fisica, scena e la scheda «Lavora».
+import { cerca } from './conti.js';
 import { missione, $, num, Su, avvisa, foglio, motore, sbaglio, dito } from './base.js';
 import { vicina } from './disegno/foglio.js';
 import { THREE } from './grafica/utili.js';
@@ -61,7 +62,7 @@ export function officina(Z) {
     prossimo(C) {
       const S = C.S, s = S.scheda, tab = (x, t) => [t, [`[role=tab][data-scheda=${x}]`, `#corpo [data-scheda=${x}]`]]; if (s === 'capisci') return null; if (s === 'inizio') return Z.prossimoInizio(C);
       if (s === 'leggi') { const f = fase(C); return !f ? [(Z.lettoTesto || 'Hai letto il disegno.') + (C.oss() ? '' : ' Ora fai i conti.'), ['#corpo [data-scheda]']] : [f.testo, f.tipo === 'azione' ? f.sel(C) : f.tipo === 'scegli' ? ['[data-opz]'] : ['#corpo .carta', ...(f.tipo === 'zone' && Object.keys(S.let.z).length ? ['[data-az=fissaZone]'] : [])]]; }
-      if (s === 'calcola') { if (!C.mancanti()) return tab('lavora', 'Conti finiti. ' + aLav + '.'); if (C.lib()) return ['Trova sul disegno i dati che servono e completa i conti.', []]; const p = C.contoAttivo(), st = S.calc[p.id] || {}; if (C.fatto(p.id)) return ['Conto giusto. Premi «Prossimo conto».', ['[data-az=avanti]']]; if (!p.formule[st.f]?.ok) return ['Scegli la formula giusta.', ['[data-form]']]; const l = p.slot.find(x => !st.posti?.[x[0]]); return l ? [`Tocca il valore che corrisponde a ${S.posto || l[0]}${Z.senzaFoglio ? ' qui sotto' : ': sul disegno o qui sotto'}.`, ['#disegno', '[data-dato]']] : ['Fai il conto e scrivi il risultato.', ['.conto button']]; }
+      if (s === 'calcola') { if (!C.mancanti()) return tab('lavora', 'Conti finiti. ' + aLav + '.'); if (C.lib()) return ['Trova sul disegno i dati che servono e completa i conti.', []]; const p = C.contoAttivo(), st = S.calc[p.id] || {}; if (C.fatto(p.id)) return ['Conto giusto. Premi «Prossimo conto».', ['[data-az=avanti]']]; if (!p.formule[st.f]?.ok) return ['Scegli la formula giusta.', ['[data-form]']]; const l = p.slot.find(x => !st.posti?.[x[0]]); return l ? [`Cerca ${cerca(p, S.posto || l[0])}. Tocca il valore ${Z.senzaFoglio ? 'qui sotto' : 'sul disegno o qui sotto'}.`, ['#disegno', '[data-dato]']] : ['Fai il conto e scrivi il risultato.', ['.conto button']]; }
       if (s === 'controlla') return Z.nonPronto?.(C) ? tab('lavora', Z.nonPronto(C)) : Z.prossimoControllo?.(C) ? Z.prossimoControllo(C) : finite(C) ? ['Confronta le misure con il disegno e decidi.', ['[data-giud]']] : [Z.misuraTesto || 'Misura il pezzo.', misure(C).map((_, i) => i).filter(i => !S.mis[i]).map(i => `[data-mis="${i}"]`)];
       if (!letto(C)) return tab('leggi', Z.primaLeggi || 'Prima finisci di leggere il disegno.'); if (C.mancanti()) return tab('calcola', 'Prima finisci i conti.'); const r = Z.prossimo(C); return C.lib() && r && !r[2] ? [Z.libero, []] : r === 'fine' ? tab('controlla', Z.fineTesto || 'Lavoro finito. Apri Controlla.') : r;
     },

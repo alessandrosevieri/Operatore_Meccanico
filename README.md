@@ -64,6 +64,8 @@ Vale per tutte le modifiche, presenti e future. Nelle pagine degli studenti non 
 ## Correggere testi e valori
 Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`, un file per missione: `<nome>-dati.js`. I pesi del punteggio sono in `officina/js/punteggio.js`. Dopo una modifica: `node officina/test/tre-viste.test.mjs`, `node officina/test/misura-perno.test.mjs` e `node officina/test/lavorazioni.test.mjs`, che prova le altre otto missioni.
 
+La legenda delle lettere, sopra le formule, nasce dai testi dei dati di ogni conto. Le lettere usate solo in una formula sbagliata vanno aggiunte nel campo `leg` di quel conto. `node officina/test/legenda.test.mjs` controlla che non ne manchi nessuna.
+
 | File in `officina/js` | Contenuto |
 |---|---|
 | `missioni/` | testi e dati correggibili |

@@ -45,3 +45,8 @@ body[data-fine="1"] #tappa{max-height:none;flex:1}body[data-fine="1"] #corpo{dis
 @media print{body.stampa{overflow:visible;height:auto;background:#fff}body.stampa>:not(#scheda){display:none!important}#scheda{display:block;color:#111;font:11pt/1.35 Arial,sans-serif}#scheda h3{font-size:11.5pt;margin:7pt 0 1pt}#scheda .pic,#scheda .storia{font-size:10pt;color:#222}#scheda .storia li{margin:1.5pt 0}#scheda .storia i{color:#555}}
 /* Consegna della verifica */
 #consegna{margin:10px 0}#corpo #consegna .cns{margin:0;padding:14px}#corpo #consegna .cns p{margin:0 0 10px}#corpo #consegna .cns .e{margin:6px 0 0}@media (max-width:360px){#consegna .cns .due{grid-template-columns:1fr}}
+/* Legenda delle lettere nei calcoli */
+.legenda{margin:0 0 10px;padding:7px 10px;border-radius:9px;background:var(--fondo);font-size:14.5px;line-height:1.3}.legenda div{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:6px;padding:2px 0}.legenda dt{font:600 15px Georgia,"Times New Roman",serif;color:var(--strum)}.legenda dd{margin:0}.legenda .cerca{color:var(--tenue)}.elenco{flex-wrap:wrap}.elenco button{min-width:58px;padding:0 6px;white-space:nowrap}
+@media (max-width:880px) and (orientation:portrait){body[data-formula="1"]:not([data-lezione]) .app{grid-template-rows:30% minmax(0,1fr)}}
+@media (max-width:950px) and (orientation:landscape),(max-width:880px) and (orientation:portrait){body[data-scheda=calcola] .fase{display:none}.legenda{font-size:14px;padding:5px 9px;margin-bottom:7px}.legenda div{padding:1px 0}body[data-formula="1"] .formule{gap:5px;margin:5px 0}}
+.formule.decisa button:not([aria-pressed=true]){display:none}
