@@ -43,3 +43,5 @@ body[data-fine="1"] #tappa{max-height:none;flex:1}body[data-fine="1"] #corpo{dis
 @media (max-width:950px) and (orientation:landscape){#piede{padding:4px 12px 5px}#piede button{min-height:36px;font-size:13px;padding:0 6px}.apertura .piu{margin:12px -12px -12px;bottom:-12px}}
 @media (max-width:360px){#piede button{font-size:12.5px;gap:4px}#piede svg{width:13px}.cinque{font-size:11px}}
 @media print{body.stampa{overflow:visible;height:auto;background:#fff}body.stampa>:not(#scheda){display:none!important}#scheda{display:block;color:#111;font:11pt/1.35 Arial,sans-serif}#scheda h3{font-size:11.5pt;margin:7pt 0 1pt}#scheda .pic,#scheda .storia{font-size:10pt;color:#222}#scheda .storia li{margin:1.5pt 0}#scheda .storia i{color:#555}}
+/* Consegna della verifica */
+#consegna{margin:10px 0}#corpo #consegna .cns{margin:0;padding:14px}#corpo #consegna .cns p{margin:0 0 10px}#corpo #consegna .cns .e{margin:6px 0 0}@media (max-width:360px){#consegna .cns .due{grid-template-columns:1fr}}

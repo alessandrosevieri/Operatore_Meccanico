@@ -4,7 +4,7 @@ export const LIVELLO = {
   osservazione: 'Premi dove il pulsante lampeggia e guarda che cosa succede. I conti sono già fatti. Il riquadro grigio in alto ti dice ogni passo.',
   guidato: 'Leggi i dati, scegli la formula e fai i conti. Poi lavori con i tuoi numeri. Il riquadro grigio in alto ti dice il passo, non il risultato.',
   libero: 'Decidi tu dati, conti e ordine del lavoro. Se resti fermo c’è «Aiuto»: il primo è gratis.',
-  verifica: 'È una verifica: non ci sono suggerimenti. Leggi con calma e lavora con ordine. Alla fine mostra la schermata al docente.'
+  verifica: 'È una verifica: non ci sono suggerimenti. Leggi con calma e lavora con ordine. Alla fine consegni il risultato. Dal menu puoi consegnare prima.'
 };
 export const COMANDI = 'I pulsanti con ▶ si premono una volta: vanno da soli fino alla fine. Premi di nuovo per fermarla. Con «Torna indietro» cambi una scelta.';
 export const SEGNALA = 'Se qualcosa è sbagliato, si blocca o non si capisce, premi «Segnala» in basso. Il lavoro resta com’è e non perdi punti.';

@@ -31,6 +31,15 @@ Nove argomenti e tre livelli. `officina/tre-viste.html?lezione=41` apre subito l
 
 Testi e valori sono in `officina/js/lezioni/tre-viste-lezioni.js`. Dopo una modifica: `node officina/test/lezioni.test.mjs`.
 
+## Il risultato della verifica torna al docente
+Alla fine di una verifica lo studente scrive nome e classe e consegna. Il pannello è il modulo comune delle app di scuola, importato da `https://alessandrosevieri.github.io/consegna.js`: non si copia e non si modifica qui. Il collegamento è in `officina/js/ritorno.js`.
+- Il link e il QR di una verifica dicono dove tornano i risultati, con il parametro `consegna`. Quelli di lezioni, esercitazioni e sfide no.
+- Il pannello compare una volta sola, sotto il punteggio, anche se la verifica va male o si consegna prima dal menu. Non compare altrove.
+- Se il link non ha la destinazione, il pannello chiede l’email del docente.
+- Se il modulo non si carica, il punteggio resta visibile e si può riprovare.
+- Dopo una ricarica la verifica finita resta finita. Se qualcuno la ricomincia cambiando il link, il docente legge quante volte è stata aperta.
+- `consegna` e gli indirizzi email non entrano mai nelle segnalazioni.
+
 ## Segnalare un problema
 In ogni pagina c’è il pulsante «Segnala un problema», per studenti e docente, anche durante la verifica: non toglie punti e non ferma il lavoro. Il sito aggiunge da solo incarico, passo, valori scritti e macchina. Le cartelle sono due e la scelta è automatica:
 - **Lezioni**: tutto quello che arriva fuori da una verifica
@@ -90,6 +99,6 @@ Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`, un file pe
 La simulazione prepara al laboratorio, non sostituisce l’addestramento con il docente.
 
 ## Dati e privacy
-Nessun account per chi usa il sito. L’unica cosa che esce dal dispositivo è una segnalazione, quando qualcuno preme «Invia»: contiene il testo scritto e il punto del lavoro, senza nome. Arriva in un foglio Google. Sul dispositivo restano solo livello, lavori fatti, soprannome facoltativo e segnalazioni scritte. Il punteggio nel link di una sfida si può falsificare: va bene per giocare, non per i voti.
+Nessun account per chi usa il sito. Durante il lavoro l’unica cosa che esce dal dispositivo è una segnalazione, quando qualcuno preme «Invia»: contiene il testo scritto e il punto del lavoro, senza nome. Arriva in un foglio Google. Fa eccezione la fine di una verifica: nome, classe e risultato vanno al docente che l’ha creata, solo quando lo studente consegna. Sul dispositivo restano solo livello, lavori fatti, soprannome facoltativo e segnalazioni scritte. Il punteggio nel link di una sfida si può falsificare: va bene per giocare, non per i voti.
 
 Grafica: [Three.js](https://threejs.org), licenza MIT, in `officina/js/vendor`.

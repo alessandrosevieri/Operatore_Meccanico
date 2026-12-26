@@ -12,12 +12,14 @@ export const leggi = () => { try { const v = JSON.parse(localStorage.getItem(CHI
 export const scrivi = v => { copia = v; try { localStorage.setItem(CHI, JSON.stringify(v)); return true; } catch { return false; } };
 const testo = (x, n) => String(x ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, n), intero = (x, a, b) => Number.isFinite(+x) && x !== null && x !== '' ? Math.min(b, Math.max(a, Math.round(+x))) : null;
 // Tutto quello che arriva da fuori passa di qui: si tengono solo i campi conosciuti, con lunghezze massime.
+// Mai indirizzi di posta o la destinazione dei risultati: né del docente né di altri
+const senzaMail = t => String(t ?? '').replace(/([?&]|\b)consegna=[\w%-]*/gi, '').replace(/[^\s@<>()",;:?&]+@[^\s@<>()",;:?&]+\.[a-z]{2,}/gi, '[email tolta]');
 export function pulita(o) {
   if (!o || typeof o !== 'object' || !/^[a-z0-9]{6,12}$/.test(o.id) || !TIPI[o.tipo]) return null; const c = o.dove && typeof o.dove === 'object' ? o.dove : {}, dove = { pagina: testo(c.pagina, 40) };
   for (const [k, a, b] of [['incarico', 0, 99999], ['lezione', 1, 999], ['due', 0, 1], ['prove', 1, 99], ['tappa', 1, 9], ['grezzi', 0, 99], ['rotture', 0, 999]]) if (c[k] != null) dove[k] = intero(c[k], a, b);
   for (const [k, n] of [['missione', 24], ['livello', 14], ['verifica', 40], ['scheda', 14], ['macchina', 160], ['passate', 500], ['storia', 600], ['giudizio', 60], ['schermo', 20]]) if (c[k]) dove[k] = testo(c[k], n); if (c.chiusa) dove.chiusa = 1;
   if (Array.isArray(c.calcoli)) dove.calcoli = c.calcoli.slice(0, 12).filter(Array.isArray).map(x => [testo(x[0], 12), testo(x[1], 24), x[2] ? 1 : 0]);
-  const quando = /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(o.quando) ? o.quando : ''; return { id: o.id, cartella: dove.verifica ? 'compiti' : 'lezioni', quando, chi: o.chi === 'docente' ? 'docente' : 'studente', tipo: o.tipo, testo: testo(o.testo, MAX), dove, versione: testo(o.versione, 12), stato: ESITI[o.stato] ? o.stato : 'nuova', nota: testo(o.nota, 300), mandata: o.mandata ? 1 : 0 };
+  const quando = /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(o.quando) ? o.quando : ''; return { id: o.id, cartella: dove.verifica ? 'compiti' : 'lezioni', quando, chi: o.chi === 'docente' ? 'docente' : 'studente', tipo: o.tipo, testo: testo(senzaMail(o.testo), MAX), dove, versione: testo(o.versione, 12), stato: ESITI[o.stato] ? o.stato : 'nuova', nota: testo(o.nota, 300), mandata: o.mandata ? 1 : 0 };
 }
 // Codice del caso: uguale per tutte le segnalazioni nate nello stesso punto, così si raggruppano
 const SIGLE = { 'tre-viste': 'TREVISTE', 'misura-perno': 'PERNO', 'boccola-sezione': 'BOCCOLA', 'piastra-forata': 'PIASTRA', 'foro-filettato': 'FILETTO', accoppiamento: 'ALBERO', 'superficie-finita': 'SUPERFICIE', 'materiale-giusto': 'MATERIALE', 'barra-taglio': 'BARRA', 'rilievo-pezzo': 'RILIEVO' };
