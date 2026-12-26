@@ -50,3 +50,7 @@ body[data-fine="1"] #tappa{max-height:none;flex:1}body[data-fine="1"] #corpo{dis
 @media (max-width:880px) and (orientation:portrait){body[data-formula="1"]:not([data-lezione]) .app{grid-template-rows:30% minmax(0,1fr)}}
 @media (max-width:950px) and (orientation:landscape),(max-width:880px) and (orientation:portrait){body[data-scheda=calcola] .fase{display:none}.legenda{font-size:14px;padding:5px 9px;margin-bottom:7px}.legenda div{padding:1px 0}body[data-formula="1"] .formule{gap:5px;margin:5px 0}}
 .formule.decisa button:not([aria-pressed=true]){display:none}
+.riga .passo button.lun{width:auto;min-width:42px;padding:0 5px;font-size:13.5px}.riga .passo:has(.lun){gap:3px}
+.comandi .riga{border-bottom:0;padding:3px 0 7px}.comandi+.lett{margin-bottom:8px}
+@media (max-width:880px) and (orientation:portrait){body[data-lezione][data-scheda=banco] .app{grid-template-rows:25% minmax(0,1fr)}.comandi .scelta{margin:2px 0 7px}.comandi .tit{margin-bottom:3px}}
+@media (max-width:360px){.leve.tre button{font-size:14.5px;padding-left:2px;padding-right:2px}}

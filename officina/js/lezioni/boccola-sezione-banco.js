@@ -1,0 +1,9 @@
+// Banco di prova della boccola: diametri e profondità si cambiano, disegno e pezzo seguono.
+export const BASE = { d: 16, D1: 26, De: 36, F: 52, t: 10, L: 50, p: 16, resto: false };
+export const PRONTA = { chiave: false, guanti: false, occhiali: true, riparo: true };
+export const PAR = { d: { t: 'Foro stretto, Ø', d: [2, 4] }, D1: { t: 'Foro largo, Ø', d: [2, 4] }, De: { t: 'Corpo, Ø', d: [2, 4] }, L: { t: 'Lunghezza totale' }, p: { t: 'Profondità del foro largo' }, resto: { si: 'Quota la profondità', no: 'Quota la parte che resta' } };
+export const daScheda = q => { const v = { ...BASE, ...q }; return { numero: 0, livello: 'osservazione', due: !!v.resto, nome: 'Boccola di prova', materiale: 'C45', a: (v.D1 - v.d) / 2, v: { d: v.d, D1: v.D1, De: v.De, F: Math.max(v.F, v.De + 10), t: v.t, L: v.L, p: v.p, c: v.L - v.p } }; };
+export const valida = q => { const v = daScheda(q).v; return v.d < 8 ? 'Più stretto di così la barra non entra.' : v.D1 < v.d + 2 ? 'Il foro largo deve restare più largo di quello stretto.' : v.De < v.D1 + 4 ? 'La parete diventerebbe troppo sottile.' : v.De > 60 ? 'Il corpo non può essere così grande.' : v.p < 2 || v.p > v.L - v.t - 2 ? 'La profondità non può essere così.' : v.L < 30 || v.L > 80 ? 'La lunghezza non può essere così.' : ''; };
+const raggio = S => Math.max(0, ...S.tagli.map(t => t.r));
+export const STATI = { meta: S => S.piano < .85, dentro: S => !!S.visto, traccia: S => S.let.k >= 1, zone: S => !!S.let.z.su && !!S.let.z.giu || S.let.k >= 2, campite: S => S.let.k >= 2, uno: S => S.tagli.length >= 1 && raggio(S) === 9, due: S => S.tagli.length >= 2 && raggio(S) === 10.5, buona: S => S.tagli.length >= 1 && raggio(S) === 9.5, rotta: S => S.rotture > 0, misurato: S => !!S.mis[0] && !!S.mis[1] || !!S.giud, giudicato: S => !!S.giud };
+export const letture = i => [['parete', 'Parete attorno al foro largo', (i.v.De - i.v.D1) / 2 + ' mm'], ['resta', 'Parte col foro stretto', i.v.c + ' mm']];

@@ -10,7 +10,7 @@ import { BancoMisura, K, BANCO, ASSE } from './grafica/officina-misura.js';
 const A = TESTI.adesso, V = (x, y, z = 0) => new THREE.Vector3(x, y, z), CAL = ['grandi', 'piccoli', 'asta'], it = x => String(x).replace('.', ',').replace('-', '−'), piccolo = () => $('.scena').clientWidth < 640;
 let O, P = null, tav = null, fuoco = -1;
 const vuoto = () => ({ k: '', str: '', x: 0, th: 0, tocca: false, forza: 0, scatti: 0, oltre: 0, zero: false, lente: 0, scr: '', msg: '', passo: '' });
-const pezzo = C => { const k = [C.inc.numero, C.inc.livello, C.inc.due, C.S.grezzi].join(); if (P?.k !== k) P = { k, v: F.pezzo(C.inc, C.S.grezzi) }; return P.v; };
+const pezzo = C => { const k = [C.inc.numero, C.inc.livello, C.inc.due, C.S.grezzi].join(); if (P?.k !== k) P = { k, v: C.inc.vero || F.pezzo(C.inc, C.S.grezzi) }; return P.v; };
 const sporco = (C, k) => C.S.scheda !== 'inizio' && pezzo(C).sporco.includes(k) && !C.S.puliti[k], vero = C => ({ ...pezzo(C), sporco: C.inc.cer.filter(k => sporco(C, k)) });
 const sopra = C => piccolo() && attivi(C) && !!C.S.m.str && C.S.m.tocca && (C.S.scheda === 'lavora' || C.S.primo == null) && !C.S.dis;      // sui telefoni la lente sta sulla scena mentre si legge
 const attivi = C => C.S.scheda === 'inizio' || C.S.scheda === 'lavora', col = C => C.S.m.str === 'mic' ? D.micrometro : C.inc.ris;
@@ -27,7 +27,7 @@ function prendi(C, str) {
   const S = C.S, m = S.m, k = m.k; if (!F.compatibile(k, str)) { colpa(C, 'nonva' + str); Su.no(); avvisa(TESTI.nonVa[str][k], 5000); C.salva(); C.disegna(); return; }
   const c = F.contatto(vero(C), k, str, 0), th = str === 'grandi' || str === 'piccoli' ? pezzo(C).storto[k] : 0; S.m = { ...vuoto(), k, str, th }; S.m.x = str === 'mic' ? Math.min(25, c + 3) : str === 'asta' ? 2 : str === 'piccoli' ? tocco(C) - 2.8 : c + 14; Su.stacco(); C.vista('strumento'); C.salva(); scena(C); C.disegna();
 }
-function colpa(C, che) { const S = C.S, v = S.pen.visti; if (S.ver || v['uso' + che]) { S.cattive++; return 3; } v['uso' + che] = 1; return 0; }
+function colpa(C, che) { const S = C.S, v = S.pen.visti; if (S.esp) { v['uso' + che] = 1; return 0; } if (S.ver || v['uso' + che]) { S.cattive++; return 3; } v['uso' + che] = 1; return 0; }
 const difetti = C => { const m = C.S.m, o = []; if (C.S.scheda === 'inizio') return m.forza ? ['forza'] : []; if (sporco(C, m.k)) o.push('sporco'); if (m.forza) o.push('forza'); if (m.th) o.push('storto'); if (m.str === 'mic' && !m.forza && m.scatti < D.scatti) o.push('scatti'); if (m.str !== 'mic' && m.k === C.inc.cer[0]) o.push('calibro'); if (m.str === 'mic' && C.inc.zero && !C.S.zero) o.push('zero'); return o; };
 function scritto(C, t) {                                             // la misura scritta dallo studente
   const S = C.S, m = S.m, x = numero(t.replace('−', '-')); m.scr = t; const no = (msg, chi) => { const q = chi ? sbaglio(S, 'linea', chi) : 0; m.msg = msg + (q ? ` <b>−${q}</b>` : ''); Su.no(); C.salva(); C.corpo(); };
@@ -62,11 +62,11 @@ const strumento = C => { const m = C.S.m; return `${sopra(C) ? '' : `<div id="le
 const limiti = (C, k) => { const q = F.quota(C.inc, k); return [F.c2(q.nom + q.ei), F.c2(q.nom + q.es)]; }, z2 = x => num(x, 2);
 function giudica(C, g) { const S = C.S, e = F.esito(C.inc, pezzo(C)), ok = g === e; S.giud = g; S.esito = e; if (!ok) sbaglio(S, 'giudizio'); C.fine(ok, ok ? e : 'scarto'); S.scheda = 'capisci'; scena(C); C.vista('insieme'); C.salva(); C.disegna(); $('#corpo').scrollTop = 0; }
 const PRIMA = c => ({ ...vuoto(), k: 'D', str: 'grandi', x: c + 12 });
-missione({
+const M = {
   id: 'misura-perno', DATI: D, TESTI, SCHEDE, SCOPO, F, passi: F.passi, gettoni: F.gettoni, dato: () => '', dueTesto: 'micrometro fuori zero', vaiLavora: 'Vai a misurare', migliora: 'Migliora: stesso disegno, micrometro fuori zero', sfidaTesto: 'Stesso disegno, stesso pezzo.',
   nomi: { punti: ['Quote trovate e strumenti letti', 'Calcoli', 'Uso degli strumenti', 'Decisione giusta'], ko: 'La decisione non è giusta: contano solo lettura e calcoli.', toglie: (R, d, ver) => [['Quota o lettura sbagliata' + d, R.linea], ['Risultato sbagliato' + d, R.conto], ['Formula sbagliata' + d, R.formula], ['Aiuto' + (ver ? '' : ', dal secondo'), R.aiuto], ['Strumento sbagliato o usato male' + d, R.piazzamento], ['Decisione sbagliata', R.giudizio], ['Un altro pezzo del lotto', R.grezzo]], righe: S => [['Pezzi usati', S.grezzi + ' su ' + S.max], ['Quote e letture sbagliate', S.pen.linea], ['Strumenti sbagliati o usati male', S.cattive]] },
   schede: [['leggi', 'Leggi'], ['calcola', 'Calcola'], ['lavora', 'Misura'], ['controlla', 'Decidi']],
-  nuovo: (inc, S) => ({ scheda: S.ver ? 'leggi' : 'inizio', let: { q: {}, gen: 0 }, m: PRIMA(F.pezzo(inc, 1).D), mis: {}, puliti: {}, cattive: 0, zero: false, zeroL: null, primo: null, dis: false }),
+  nuovo: (inc, S) => ({ scheda: S.ver ? 'leggi' : 'inizio', let: { q: {}, gen: 0 }, m: PRIMA((inc.vero || F.pezzo(inc, 1)).D), mis: {}, puliti: {}, cattive: 0, zero: false, zeroL: null, primo: null, dis: false }),
   prepara() { fuoco = -1; P = null; O.firma = ''; }, riprendi(S) { S.m.oltre = 0; },
   letto, lettura: C => (Object.keys(C.S.let.q).length + (C.S.let.gen ? 1 : 0) + Object.keys(C.S.mis).length) / 7, extra: C => C.S.cattive,
   contesto(C, o) { const S = C.S, m = S.m; if (o.calcoli) for (const [n, k] of C.inc.cer.entries()) if (S.mis[k]) o.calcoli.push(['m' + 'ABC'[n], it(S.mis[k].v) + ' mm, ' + STRUMENTI[S.mis[k].str][0].toLowerCase(), Math.abs(S.mis[k].v - pezzo(C)[k]) < .021 ? 1 : 0]); if (m?.str) o.macchina = `${STRUMENTI[m.str].join(' ')}, quota ${m.k}, ${m.tocca ? 'a contatto' : 'aperto'}, segna ${it(F.c2(segna(C)))}, scritto ${String(m.scr || '-').slice(0, 12)}${m.th ? ', storto ' + m.th + '°' : ''}`; },
@@ -98,7 +98,7 @@ missione({
     capisci(C) {
       const S = C.S, e = S.esito, E = TESTI.esiti[e], ok = S.giud === e, vedi = !S.ver || S.chiusa, p = pezzo(C); let h = `<h2 class="esito ${ok ? 'v' : 'r'}">${ok ? 'Decisione giusta' : 'Decisione sbagliata'}</h2><p>${ok ? `${E.t}. ${E.d}` : TESTI.sbagliato[S.giud][e]}</p>`;
       if (vedi) { h += `<table class="limiti"><tr><th>Quota</th><th class="n">limiti</th><th class="n">misura tua</th><th class="n">vera</th></tr>${C.inc.cer.map(k => { const [a, b] = limiti(C, k), q = S.mis[k], d = F.dove(C.inc, k, p[k]); return `<tr><td><b>${TT(C, k)}</b><small>${PARTI[k][1]}</small></td><td class="n">${z2(a)}<br>${z2(b)}</td><td class="n ${Math.abs(q.v - p[k]) > .021 ? 'r' : ''}">${z2(q.v)}</td><td class="n ${d === 'ok' ? 'v' : 'r'}">${z2(p[k])}</td></tr>`; }).join('')}</table>`; const fuori = C.inc.cer.find(k => F.dove(C.inc, k, p[k]) !== 'ok'); if (fuori) h += `<p class="tenue">Fuori limite: ${PARTI[fuori][0]}, ${F.dove(C.inc, fuori, p[fuori]) === 'piu' ? 'troppo grande' : 'troppo piccol' + (['b', 'h'].includes(fuori) ? 'a' : 'o')}.</p>`; const dif = C.inc.cer.flatMap(k => S.mis[k].dif.map(x => `${TT(C, k)}: ${TESTI.errori[x]}`)); if (dif.length) h += `<div class="resp">${dif.join('<br>')}</div>`; }
-      h += C.finale(); if (S.chiusa || ok) return h; return h + (S.grezzi < S.max ? `<button class="primario" data-az="altroPezzo">Prendi un altro pezzo del lotto</button><p class="tenue">Pezzi rimasti: ${S.max - S.grezzi}.</p>` : '<p>I pezzi sono finiti.</p><button class="primario" data-az="daccapo">Ricomincia l’incarico</button>');
+      h += C.finale(); if (S.esp) return h + '<p class="tenue">Per un’altra prova premi «Rimetti com’era».</p>'; if (S.chiusa || ok) return h; return h + (S.grezzi < S.max ? `<button class="primario" data-az="altroPezzo">Prendi un altro pezzo del lotto</button><p class="tenue">Pezzi rimasti: ${S.max - S.grezzi}.</p>` : '<p>I pezzi sono finiti.</p><button class="primario" data-az="daccapo">Ricomincia l’incarico</button>');
     }
   },
   dopo(C) { const s = C.S.scheda, pc = piccolo(), b = (v, si) => { const e = $(`[data-vista=${v}]`); if (e) e.hidden = !si; }; b('strumento', attivi(C) && !!C.S.m.str); b('alto', attivi(C) && !!C.S.m.str); b('disegno', pc && ['lavora', 'controlla'].includes(s)); $('[data-vista=disegno]').setAttribute('aria-pressed', !!C.S.dis); disegnoScena(C); $('.scena #lente')?.remove(); if (sopra(C)) { const l = document.createElement('div'); l.id = 'lente'; l.className = 'sopra'; l.innerHTML = lente(C); $('.scena').insertBefore(l, $('#avviso')); } },
@@ -144,7 +144,9 @@ missione({
     const sceglie = e => { const g = e.target.closest?.('[data-dato]'); if (g && C.chiedeDato()) C.scegliDato(g.dataset.dato); }; $('#disegno').addEventListener('click', sceglie); $('#disegno').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sceglie(e); } });
     addEventListener('resize', () => C.S && C.disegna());
   }
-});
+};
+if (new URLSearchParams(location.search).has('lezione')) await (await import('./lezioni/banco.js')).installa(M, perno);
+missione(M);
 function friziona(C, d, sc) {                                        // la frizione slitta: non può stringere troppo
   const m = C.S.m; if (m.str !== 'mic') return; if (!m.tocca) { muovi(C, d, true); m.sc = 0; return; } if (m.forza || m.scatti >= D.scatti) return; m.sc = (m.sc || 0) + sc; if (m.sc >= 1) { m.sc = 0; m.scatti++; Su.scatto(); if (m.scatti >= D.scatti) { avvisa('Tre scatti: puoi leggere.', 1800); C.salva(); C.corpo(); } }
 }

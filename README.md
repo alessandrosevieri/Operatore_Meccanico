@@ -13,7 +13,7 @@ Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costru
 - [La barra da tagliare a misura](officina/barra-taglio.html): unità di misura, sovrametallo, numero di pezzi, segatrice
 - [Dal pezzo al disegno](officina/rilievo-pezzo.html): rilievo, tre viste, linee nascoste, scala, quote necessarie
 
-- [Cento lezioni guidate](lezioni.html): lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
+- [190 lezioni guidate](lezioni.html), cento sul blocco in tre viste e dieci per ogni altra missione: lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
 ## Come è fatta ogni lezione
 Vale per le missioni e per le lezioni guidate.
@@ -24,12 +24,12 @@ Vale per le missioni e per le lezioni guidate.
 - **Che cosa è successo**: alla fine spiega ogni passaggio, il perché e che cosa può andare storto.
 - **La mia scheda**: si compila da sola con scelte, errori, ripensamenti e tempi. Resta nel browser dello studente, si stampa o si copia. Il nome si scrive a penna.
 
-Testi: `officina/js/missioni/spiegazioni.js` e `officina/js/lezioni/tre-viste-spiega.js`. Il codice è in `officina/js/percorso.js`.
+Testi: `officina/js/missioni/spiegazioni.js` e `officina/js/lezioni/`. Il codice è in `officina/js/percorso.js`.
 
 ## Lezioni guidate
-Nove argomenti e tre livelli. `officina/tre-viste.html?lezione=41` apre subito la lezione 41. `lezioni.html?n=3.7.12` mostra solo quelle tre. La spunta compare quando i valori sono giusti. La conclusione si legge solo dopo avere scritto la propria. Le risposte restano nel browser solo finché la scheda è aperta: si stampano o si copiano.
+Tre livelli, divise per missione e per argomento. `officina/tre-viste.html?lezione=41` apre subito la lezione 41. `lezioni.html?m=foro-filettato&n=3.7` mostra solo quelle due. Senza `m` il link vale per il blocco in tre viste. La spunta compare quando i valori sono giusti. La conclusione si legge solo dopo avere scritto la propria. Le risposte restano nel browser solo finché la scheda è aperta: si stampano o si copiano.
 
-Testi e valori sono in `officina/js/lezioni/tre-viste-lezioni.js`. Dopo una modifica: `node officina/test/lezioni.test.mjs`.
+Testi e valori sono in `officina/js/lezioni/tre-viste-lezioni.js`. Dopo una modifica: `node officina/test/lezioni.test.mjs`. Per le altre missioni i testi sono in `officina/js/lezioni/<missione>-lezioni.js`, il pezzo di prova e i suoi comandi in `<missione>-banco.js`: `node officina/test/lezioni-missioni.test.mjs`.
 
 ## Il risultato della verifica torna al docente
 Alla fine di una verifica lo studente scrive nome e classe e consegna. Il pannello è il modulo comune delle app di scuola, importato da `https://alessandrosevieri.github.io/consegna.js`: non si copia e non si modifica qui. Il collegamento è in `officina/js/ritorno.js`.

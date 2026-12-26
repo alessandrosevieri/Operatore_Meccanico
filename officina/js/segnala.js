@@ -5,7 +5,7 @@ const PROVA = ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)
 export const CARTELLE = { lezioni: 'Lezioni ed esercitazioni', compiti: 'Compiti e verifiche' };
 export const TIPI = { dato: 'Un dato o una quota è sbagliata', risultato: 'Mi dà errore, ma secondo me è giusto', testo: 'Una frase non si capisce', guasto: 'Qualcosa non funziona', idea: 'Una proposta' };
 export const ESITI = { nuova: 'Da vedere', ragione: 'Ha ragione', torto: 'Non ha ragione', dubbio: 'Da approfondire' };
-export const VERSIONE = '2026-12-26b', MAX = 400;
+export const VERSIONE = '2026-12-26c', MAX = 400;
 const CHI = 'om.segnalazioni', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let copia = null;                                                                                  // se il browser non conserva niente, valgono per questa pagina
 export const leggi = () => { try { const v = JSON.parse(localStorage.getItem(CHI)); if (Array.isArray(v)) return v.map(pulita).filter(Boolean); } catch { /* si usa la copia */ } return copia || []; };
