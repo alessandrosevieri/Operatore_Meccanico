@@ -50,7 +50,7 @@ export const LEZIONI = [
     concl: "In P.L. il davanti è a destra. In P.O. è in basso." },
   { n: 6, tema: "Viste", t: "Apri i piani", liv: 1, min: 8, luogo: "classe", pezzo: {dim:[60,30,40],lav:[{faccia:0,tipo:"cava",a:16,b:12,p:8,lato:1},{faccia:1,tipo:"gradino",a:0,b:10,p:10,lato:-1}]}, da: "leggi", 
     tappe: [
-      ["fai","Tieni premuto «Apri i piani» e fermati a metà."],
+      ["fai","Premi «Apri i piani». Quando sei circa a metà, premi di nuovo per fermarti."],
       ["guarda","Quale piano sta scendendo? Quale si apre verso destra?"],
       ["cambia","Riprendi e apri i piani del tutto. Poi guarda il disegno."],
       ["guarda","Dove è finita la vista dall’alto? E quella da sinistra?"],
@@ -572,7 +572,7 @@ export const LEZIONI = [
     concl: "(larghezza del blocco − larghezza delle cave) / 3." },
   { n: 64, tema: "Spostamento", t: "S senza la larghezza", liv: 2, min: 12, luogo: "classe", pezzo: {dim:[60,30,40],lav:[{faccia:0,tipo:"cava",a:16,b:12,p:6,lato:1}]}, da: "lavora", schede: ["lavora","controlla"], avvio: {giro:0,serrata:1,sicura:1,fresa:12,zero:1}, mete: [{passate:[{S:16,p:6,fresa:12}],R:[[0,1],[1,1],[2,1]]},{passate:[{S:28,p:6,fresa:12}],R:[[0,1],[1,1],[2,1]]}], 
     tappe: [
-      ["fai","Imposta S 16 e p 6. Avvia, poi tieni premuto «Avanza» fino in fondo."],
+      ["fai","Imposta S 16 e p 6. Avvia, poi premi «Avanza» e aspetta la fine."],
       ["guarda","Ferma, libera il pezzo e misuralo in Controlla. A che distanza dai bordi è la cava?"],
       ["cambia","Rimetti com’era. Rifai tutto con S 28."],
       ["guarda","Misura ancora. Corrisponde al disegno?"],
@@ -617,7 +617,7 @@ export const LEZIONI = [
     concl: "Il gradino è aperto da un lato: la parte di fresa in più lavora fuori dal pezzo." },
   { n: 69, tema: "Spostamento", t: "Da dove parte S", liv: 1, min: 8, luogo: "classe", pezzo: {dim:[60,30,40],lav:[{faccia:0,tipo:"cava",a:16,b:12,p:6,lato:1}]}, da: "lavora", schede: ["lavora","controlla"], avvio: {giro:0,serrata:1,sicura:1,fresa:12,zero:1}, mete: [{vuoto:1,passate:[{S:0,p:6,fresa:12}]},{passate:[{S:1,p:6,fresa:12}],R:[[0,1],[1,1],[2,1]]}], 
     tappe: [
-      ["fai","Lascia S a 0 e metti p 6. Avvia e tieni premuto «Avanza»."],
+      ["fai","Lascia S a 0 e metti p 6. Avvia e premi «Avanza»."],
       ["guarda","La fresa taglia?"],
       ["cambia","Porta S a 1 e riprova."],
       ["guarda","Che cosa ha tolto la fresa?"],
@@ -779,9 +779,9 @@ export const LEZIONI = [
     concl: "Subito, quando c’è un pericolo. Prima di ripartire si toglie la causa e si controllano pezzo, fresa e protezioni." },
   { n: 87, tema: "Sicurezza", t: "La morsa lenta", liv: 1, min: 8, luogo: "casa", pezzo: {dim:[60,30,40],lav:[{faccia:0,tipo:"cava",a:16,b:12,p:6,lato:1}]}, da: "lavora", schede: ["lavora"], avvio: {giro:0}, 
     tappe: [
-      ["fai","Premi «Stringi la morsa» e lasciala subito."],
+      ["fai","Premi «Stringi la morsa» e premi subito di nuovo, per fermarla."],
       ["guarda","La morsa è serrata? Puoi montare la fresa?"],
-      ["cambia","Tieni premuto finché la morsa è serrata."],
+      ["cambia","Premi ancora «Stringi la morsa» e aspetta che sia serrata."],
       ["guarda","Che cosa ti chiede ora la macchina, prima di partire?"],
       ["concludi","Che cosa può succedere a un pezzo fissato male?"]
     ],

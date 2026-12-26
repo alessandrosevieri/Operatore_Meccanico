@@ -23,7 +23,7 @@ export const PARTI = { d1: ['il diametro a sinistra', 'Ø a sinistra'], D: ['il 
 export const STRUMENTI = { mic: ['Micrometro', '0–25 mm'], grandi: ['Calibro', 'becchi grandi'], piccoli: ['Calibro', 'becchi piccoli'], asta: ['Calibro', 'asta di profondità'] };
 export const TESTI = {
   adesso: {
-    chiudiPrimo: 'Tieni premuto «Chiudi» finché i becchi toccano il collare, poi lascia.',
+    chiudiPrimo: 'Premi «Chiudi»: i becchi si fermano quando toccano il collare.',
     leggiPrimo: 'I becchi toccano. Leggi la misura e scrivila.',
     apriLeggi: 'Hai fatto la prima misura. Ma va bene? Lo dice il disegno.',
     generale: 'Questa quota non ha tolleranza scritta: tocca la riga giusta della tabella.',
@@ -31,8 +31,8 @@ export const TESTI = {
     pulisci: 'C’è un truciolo dove devi misurare. Puliscilo.',
     strumento: 'Scegli lo strumento: guarda quanto è stretta la tolleranza.',
     zero: 'Prima controlla lo zero del micrometro.', zeroLeggi: 'Il micrometro è chiuso a vuoto. Leggi quanto segna e scrivilo.',
-    verso: { grandi: 'Tieni premuto «Chiudi» finché i becchi toccano, poi lascia.', piccoli: 'Tieni premuto «Allarga» finché i becchi toccano il foro, poi lascia.', asta: 'Tieni premuto «Spingi l’asta» finché tocca il fondo, poi lascia.', mic: 'Avvicina con il tamburo, poi finisci con la frizione.' },
-    frizione: 'Sei vicino: ora tieni premuta la frizione fino a tre scatti.',
+    verso: { grandi: 'Premi «Chiudi»: i becchi si fermano quando toccano.', piccoli: 'Premi «Allarga»: i becchi si fermano quando toccano il foro.', asta: 'Premi «Spingi l’asta»: si ferma quando tocca il fondo.', mic: 'Avvicina con il tamburo, poi finisci con la frizione.' },
+    frizione: 'Sei vicino: ora premi la frizione e aspetta tre scatti.',
     forzato: 'Hai stretto troppo. Allenta e accosta di nuovo.',
     storto: { grandi: 'Il calibro è storto. Raddrizzalo cercando la misura più piccola.', piccoli: 'Il calibro è storto nel foro. Raddrizzalo cercando la misura più grande.' },
     leggi: { cal: 'Sposta la lente sul nonio, leggi la misura e scrivila.', mic: 'Leggi la bussola, poi il tamburo. Scrivi la misura.' },
@@ -65,7 +65,7 @@ export const TESTI = {
     scarto: { buono: 'Hai buttato un pezzo buono.', riprendere: 'Hai buttato un pezzo che si poteva riprendere.' }
   },
   aiuti: {
-    inizio: ['Il calibro si chiude piano: appena tocca, lascia.', 'Lo zero del nonio dice i millimetri interi.', 'La tacca del nonio allineata con una tacca sopra dice i decimali.'],
+    inizio: ['Il calibro si chiude piano e si ferma appena tocca: non stringere oltre.', 'Lo zero del nonio dice i millimetri interi.', 'La tacca del nonio allineata con una tacca sopra dice i decimali.'],
     leggi: ['La superficie da misurare è verde sul pezzo.', 'Ø vuol dire diametro. Le lunghezze non hanno simboli.', 'Il foro nel disegno è a tratti: da fuori non si vede.'],
     calcola: ['I due numeri piccoli accanto alla quota sono gli scostamenti.', 'Lo scostamento si somma con il suo segno.', 'Se lo scostamento è negativo, il limite è più piccolo del nominale.'],
     lavora: ['Tolleranza di pochi centesimi: micrometro. Più larga: calibro.', 'Fuori si cerca la misura più piccola, nel foro la più grande.', 'Nel micrometro conta i mezzi millimetri sotto la linea, poi il tamburo.'],

@@ -15,6 +15,17 @@ Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costru
 
 - [Cento lezioni guidate](lezioni.html): lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
+## Come è fatta ogni lezione
+Vale per le missioni e per le lezioni guidate.
+- **Prima di cominciare**: che cosa si vede, che cosa si vuole capire, che cosa si deve fare in quel livello, a che cosa serve, come si usano i comandi, dove si segnala un problema.
+- **Che tipo di azione serve**: il riquadro in alto dice se bisogna fare, scegliere, modificare, calcolare o misurare. Ogni fase dice il suo numero e il suo scopo.
+- **Comandi**: si premono una volta e vanno avanti da soli, con la percentuale. Si ripremono per fermarli. L’arresto di emergenza agisce appena si tocca.
+- **Torna indietro**: riporta a prima dell’ultima scelta, anche a lavorazione avviata. Gli errori restano contati. Tornare a prima di una lavorazione toglie 3 punti dalla seconda volta, tranne in Osservazione. In verifica non si può.
+- **Che cosa è successo**: alla fine spiega ogni passaggio, il perché e che cosa può andare storto.
+- **La mia scheda**: si compila da sola con scelte, errori, ripensamenti e tempi. Resta nel browser dello studente, si stampa o si copia. Il nome si scrive a penna.
+
+Testi: `officina/js/missioni/spiegazioni.js` e `officina/js/lezioni/tre-viste-spiega.js`. Il codice è in `officina/js/percorso.js`.
+
 ## Lezioni guidate
 Nove argomenti e tre livelli. `officina/tre-viste.html?lezione=41` apre subito la lezione 41. `lezioni.html?n=3.7.12` mostra solo quelle tre. La spunta compare quando i valori sono giusti. La conclusione si legge solo dopo avere scritto la propria. Le risposte restano nel browser solo finché la scheda è aperta: si stampano o si copiano.
 
@@ -47,6 +58,7 @@ Testi, aiuti, schede, frese e limiti sono in `officina/js/missioni/`, un file pe
 | `disegno/` | dal solido alle viste, quote e tavola in SVG |
 | `grafica/` | scene 3D |
 | `base.js` | motore comune: schede, calcoli, guida, verifica, sfida |
+| `percorso.js` | spiegazione iniziale, storia delle scelte, ritorno indietro, ripasso, scheda |
 | `kit.js` | parti comuni delle missioni dalla terza in poi: lettura del disegno, sicurezza, comandi, controllo |
 | `accesso.js`, `programma.js` | elenco delle lezioni e divisione per anno |
 
