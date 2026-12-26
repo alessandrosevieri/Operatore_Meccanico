@@ -2,6 +2,7 @@
 
 Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costruisce il pezzo, lo si misura.
 
+Primo anno:
 - [Il blocco in tre viste](officina/tre-viste.html): proiezioni ortogonali, linee, quote, fresatura di cave e gradini
 - [Il perno da misurare](officina/misura-perno.html): quote e scostamenti, calibro, micrometro, errori di misura, decisione sul pezzo
 - [La boccola in sezione](officina/boccola-sezione.html): sezioni, tratteggio, quote interne, barenatura al tornio
@@ -13,7 +14,15 @@ Simulazioni di officina per Operatore meccanico: si parte dal disegno, si costru
 - [La barra da tagliare a misura](officina/barra-taglio.html): unità di misura, sovrametallo, numero di pezzi, segatrice
 - [Dal pezzo al disegno](officina/rilievo-pezzo.html): rilievo, tre viste, linee nascoste, scala, quote necessarie
 
-- [190 lezioni guidate](lezioni.html), cento sul blocco in tre viste e dieci per ogni altra missione: lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
+Secondo anno:
+- [Il cono al tornio](officina/cono-tornio.html): conicità, inclinazione del carrino, tangente, goniometro
+- [L’esagono con il divisore](officina/esagono-divisore.html): misura di chiave, giri e fori del divisore, fresatura delle facce
+- [La lamiera da piegare](officina/lamiera-piegata.html): sviluppo, fibra neutra, riscontro, ritorno elastico
+- [Il cordone d’angolo](officina/cordone-angolo.html): simbolo di saldatura, gola e lato, velocità della torcia, difetti
+- [L’albero che oscilla](officina/albero-oscillante.html): tolleranza di oscillazione, comparatore, eccentricità, raddrizzatura
+- [Dal disegno al ciclo](officina/ciclo-lavoro.html): ordine delle fasi, giri, passate, tempi, lotto
+
+- [250 lezioni guidate](lezioni.html), cento sul blocco in tre viste e dieci per ogni altra missione: lo studente imposta i valori, guarda, risponde, cambia una cosa sola e conclude
 
 ## Come è fatta ogni lezione
 Vale per le missioni e per le lezioni guidate.

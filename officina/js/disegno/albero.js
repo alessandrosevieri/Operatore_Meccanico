@@ -1,0 +1,9 @@
+import { Foglio, it } from './foglio.js';
+export function albero(i, o = {}) {
+  const f = new Foglio(o), { D, L, t } = i.v, W = 170, R = D * .32, P = 16, r = R - 3; f.poli('gr', [[-P, -r], [0, -r], [0, -R], [W, -R], [W, -r], [W + P, -r], [W + P, r], [W, r], [W, R], [0, R], [0, r], [-P, r]]); for (const x of [0, W]) f.linea('gr', x, -R, x, R); f.linea('fi asse', -P - 6, 0, W + P + 6, 0);
+  [.25, .5, .75].forEach((u, k) => { f.linea('fi', W * u, -R - 1, W * u, R + 6); f.testo(k + 1, W * u, R + 13); });
+  const rif = (x, n) => { f.poli('fi', [[x - 3.4, r + 5.6], [x + 3.4, r + 5.6], [x, r + .4]]); f.linea('fi', x, r + 5.6, x, r + 12); f.P.push(`<rect class="fi" x="${x - 5}" y="${r + 12}" width="10" height="9"/><text x="${x}" y="${r + 19}" style="text-anchor:middle">${n}</text>`); f.largo(x - 6, r + 22); }; rif(-P / 2, 'A'); rif(W + P / 2, 'B');
+  const x0 = W * .56, y0 = -R - 27, fr = `<path d="M${W * .42} ${-R} L${W * .5} ${y0 + 5} H${x0}"/>${f.fr(W * .42, -R, Math.atan2(-R - y0 - 5, -W * .08) * 180 / Math.PI)}`; f.P.push(`<g class="q">${fr}</g>`); f.testi.osc = '↗'; f.testi.t = it(t); f.testi.AB = 'A-B';
+  f.gruppo('osc', `<rect x="${x0}" y="${y0}" width="12" height="10" style="fill:none"/><path d="M${x0 + 3} ${y0 + 8} L${x0 + 8.4} ${y0 + 2.4}"/>${f.fr(x0 + 9, y0 + 1.8, -46)}`, x0 + 6, y0 + 5, 12, 12); f.gruppo('t', `<rect x="${x0 + 12}" y="${y0}" width="21" height="10" style="fill:none"/><text x="${x0 + 22.5}" y="${y0 + 7.4}" style="text-anchor:middle">${it(t)}</text>`, x0 + 22.5, y0 + 5, 20, 12); f.gruppo('AB', `<rect x="${x0 + 33}" y="${y0}" width="18" height="10" style="fill:none"/><text x="${x0 + 42}" y="${y0 + 7.4}" style="text-anchor:middle">A-B</text>`, x0 + 42, y0 + 5, 17, 12);
+  f.vert({ k: 'D', t: 'Ø' + it(D) }, -R, R, W + P + 14, W); f.oriz({ k: 'L', t: it(L) }, 0, W, R + 25, R); f.cartiglio(i.nome, i.materiale, 'ISO 2768-m', 20, R + 33, '1:2'); return f.fine('Disegno dell’albero con la tolleranza di oscillazione');
+}

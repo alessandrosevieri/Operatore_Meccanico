@@ -1,0 +1,9 @@
+// Banco di prova dell'albero: piega, zero del comparatore e ritorno elastico.
+import { estremi, corsa } from '../fisica/albero-oscillante.js';
+export const BASE = { e: .4, base: .2, r: 1.5, t: .05, fase: 120 }, f2 = x => x.toFixed(2).replace('.', ',').replace('-', '−');
+export const PRONTA = { mani: false, occhiali: true, riparo: true };
+export const come = 'leggi', PAR = { e: { t: 'Eccentricità, mm', d: [.1, .4] }, base: { t: 'Lettura più bassa, mm', d: [.1, .5] }, r: { t: 'Ritorno elastico, mm', d: [.25, .5] } };
+export const daScheda = q => { const v = { ...BASE, ...q }; return { numero: 0, livello: 'osservazione', due: v.base < 0, nome: 'Albero di prova', materiale: 'C45', e: v.e, peg: 1, fase: v.fase, r: v.r, base: v.base, v: { D: 30, L: 320, t: v.t } }; };
+export const valida = q => { const v = { ...BASE, ...q }; return v.e < .1 || v.e > 1 ? 'L’eccentricità di prova va da 0,1 a 1 mm.' : v.base < -.9 || v.base > 1 ? 'Il comparatore di prova parte fra −0,9 e 1 mm.' : v.r < .5 || v.r > 4 ? 'Il ritorno di prova va da 0,5 a 4 mm.' : ''; };
+export const STATI = { mezzo: S => S.prova >= .4, giro: S => S.prova >= 1, tipo: S => S.let.k >= 1, riquadro: S => S.let.k >= 3, duesez: S => !!S.giri[0] && !!S.giri[1], tresez: S => !!S.giri[2] && !!S.giri[1] && !!S.giri[0], novanta: S => S.m.ang === 90 || S.m.ang === 120, alto: S => S.m.ang === 120, prima: S => S.spinte.length >= 1, seconda: S => S.spinte.length >= 2, misurato: S => [0, 1, 2, 3].every(k => S.mis[k]) || !!S.giud, giudicato: S => !!S.giud };
+export const letture = i => { const m = estremi(i, 1); return [['M', 'Lettura più alta', f2(m.max) + ' mm'], ['m', 'Lettura più bassa', f2(m.min) + ' mm'], ['f', 'Oscillazione', f2(2 * i.e) + ' mm'], ['e', 'Eccentricità', f2(i.e) + ' mm'], ['s', 'Corsa della pressa', f2(corsa(i)) + ' mm']]; };

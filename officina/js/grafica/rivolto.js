@@ -1,0 +1,9 @@
+// Solidi di rivoluzione con profilo qualsiasi e altri pezzi delle missioni del secondo anno. 1 mm = K unità.
+import { THREE, vuota } from './utili.js';
+import { K, metallo, VERDE } from './stanza.js';
+// Pezzo tornito: asse x, profilo [[x, r], ...] dal lato sinistro al destro. Si ricostruisce solo se cambia
+export class Rivolto {
+  constructor(col = 0xb4bcc0) { this.g = new THREE.Group(); this.col = col; }
+  costruisci(P, verde = null) { const k = JSON.stringify([P, verde]); if (k === this.k) return; this.k = k; vuota(this.g); const pezzo = (Q, si) => { const m = metallo(si ? 0x3fc4a8 : this.col, .3, .7); if (si) { m.emissive.copy(VERDE); m.emissiveIntensity = .2; } const L = [Q[0]]; for (let i = 1; i < Q.length; i++) { const a = L.at(-1), b = Q[i], c = Q[i + 1]; if (c && Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-6) continue; L.push(b); } for (let i = 1; i < L.length; i++) { if (Math.abs(L[i][0] - L[i - 1][0]) + Math.abs(L[i][1] - L[i - 1][1]) < 1e-6) continue; const o = new THREE.Mesh(new THREE.LatheGeometry([L[i - 1], L[i]].map(([x, r]) => new THREE.Vector2(Math.max(.0001, r * K), x * K)), 72), m); o.rotation.z = -Math.PI / 2; o.castShadow = o.receiveShadow = true; this.g.add(o); } }; const T = [[P[0][0], 0], ...P, [P.at(-1)[0], 0]]; if (!verde) { pezzo(T, false); return; } const [a, b] = verde, dentro = P.filter(([x]) => x >= a - 1e-6 && x <= b + 1e-6); pezzo(T, false); if (dentro.length > 1) pezzo(dentro.map(([x, r]) => [x, r + .08]), true); }
+}
+export const estruso = (pt, prof, m, fori = []) => { const s = new THREE.Shape(); pt.forEach(([a, b], i) => i ? s.lineTo(a * K, b * K) : s.moveTo(a * K, b * K)); for (const q of fori) s.holes.push(q); const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: prof * K, bevelEnabled: false, curveSegments: 24 }), m); o.castShadow = o.receiveShadow = true; return o; };

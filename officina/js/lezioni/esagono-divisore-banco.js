@@ -1,0 +1,9 @@
+// Banco di prova delle facce: numero di facce, chiave e cerchio di fori.
+import { giri, interi, fori, prof } from '../fisica/esagono-divisore.js';
+export const BASE = { D: 30, S: 26, N: 6, H: 24 }, it = (x, c = 2) => x.toLocaleString('it-IT', { maximumFractionDigits: c, useGrouping: false });
+export const PRONTA = { chiave: false, guanti: false, occhiali: true, riparo: true };
+export const PAR = { D: { t: 'Diametro del tondo', d: [2, 6] }, S: { t: 'Chiave', d: [1, 2] }, N: { t: 'Numero di facce', lista: [4, 6, 8] }, H: { t: 'Cerchio di fori', lista: [15, 18, 24, 27] } };
+export const daScheda = q => { const v = { ...BASE, ...q }; return { numero: 0, livello: 'osservazione', due: v.N === 6, nome: 'Pezzo di prova', materiale: 'C45', N: v.N, H: v.H, v: { D: v.D, S: v.S, l: 18, La: 70 } }; };
+export const valida = q => { const v = { ...BASE, ...q }; return v.S >= v.D ? 'La chiave deve essere più piccola del tondo.' : v.S < v.D * .72 ? 'Così le facce sarebbero troppo profonde per questa prova.' : v.D > 50 ? 'Il tondo di prova arriva a 50 mm.' : ''; };
+export const STATI = { mezzo: S => S.prova >= .4, quarto: S => S.prova >= 1, zero: S => S.m.zero, due: S => S.m.p === 2, parte: S => S.m.gira || S.facce.length > 0, faccia: S => S.facce.length >= 1, dieci: S => S.m.g === 10 && !S.m.bloccato, seconda: S => Math.abs(S.ang - 90) < .1, misurato: S => !!S.mis[0] && !!S.mis[1] && !!S.mis[2] || !!S.giud, giudicato: S => !!S.giud };
+export const letture = i => [['g', 'Giri della manovella', it(giri(i), 3)], ['f', 'Giri interi e fori', fori(i) ? `${interi(i)} e ${fori(i)} fori su ${i.H}` : `${interi(i)} esatti`], ['gr', 'Il pezzo gira di', it(360 / i.N) + '°'], ['p', 'Profondità di una faccia', it(prof(i)) + ' mm'], ['min', 'Tondo per avere spigoli vivi', 'Ø' + it(i.v.S / Math.cos(Math.PI / i.N), 1)]];

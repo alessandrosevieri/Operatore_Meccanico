@@ -1,0 +1,9 @@
+import { Foglio, it } from './foglio.js';
+export function cordone(i, o = {}) {
+  const f = new Foglio(o), { s, s2, a, L } = i.v, W = 60, H = 44, z = Math.max(3, a * 1.41), xm = W / 2 - s / 2, x2 = W + 40, l2 = L * .4; f.poli('gr', [[0, 0], [W, 0], [W, s2], [0, s2]]); f.poli('gr', [[xm, -H], [xm + s, -H], [xm + s, 0], [xm, 0]]);
+  f.P.push(`<path d="M${xm + s} ${-z} L${xm + s + z} 0 H${xm + s} Z" style="fill:#f0f1ef;stroke:#f0f1ef;stroke-width:.5"/>`); f.linea('fi', xm - 6, -H - 2, xm + s + 6, -H - 2);
+  f.oriz({ k: 's', t: it(s) }, xm, xm + s, -H - 8, -H); f.vert({ k: 's2', t: it(s2) }, 0, s2, W + 9, W); const gx = xm + s + z * .55, gy = -z * .5, bx = xm + s + 15, by = -22;                                       // simbolo: linea di freccia, linea di riferimento, triangolo
+  if (!i.due) { f.testi.a = 'a' + it(a); f.gruppo('a', `<g ${o.scelte ? `class="tocca ${o.prese?.includes('a') ? 'presa' : ''}" data-dato="a" data-quota="a" tabindex="0" role="button" aria-label="a${it(a)}"` : ''}><text x="${bx + 7}" y="${by - 1.8}" style="text-anchor:middle">a${it(a)}</text></g>`, bx + 6, by - 4, 15, 9); }
+  f.gruppo('tri', `<path d="M${gx} ${gy} L${bx - 3} ${by} H${bx + 45}"/>${f.fr(gx, gy, Math.atan2(gy - by, gx - bx + 3) * 180 / Math.PI)}<path d="M${bx + 15} ${by} v-6 l6 6 z" style="fill:none"/><path d="M${bx - 3} ${by + 1.6} H${bx + 45}" style="stroke-dasharray:2.4 1.4"/>`, bx + 19, by - 3, 9, 10); f.gruppo('L', `<text x="${bx + 33}" y="${by - 1.8}" style="text-anchor:middle">${it(L)}</text>`, bx + 33, by - 4, 15, 9);
+  f.poli('gr', [[x2, 0], [x2 + l2, 0], [x2 + l2, s2], [x2, s2]]); f.poli('gr', [[x2, -H], [x2 + l2, -H], [x2 + l2, 0], [x2, 0]]); f.linea('gr', x2, -z, x2 + l2, -z); for (let q = 2; q < l2; q += 2.6) f.linea('fi', x2 + q, -z, x2 + q - 1.4, 0); f.cartiglio(i.nome, i.materiale, 'ISO 13920-B', 6, 22, '1:1'); return f.fine('Disegno del giunto a T con il simbolo di saldatura');
+}

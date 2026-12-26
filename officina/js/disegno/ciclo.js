@@ -1,0 +1,8 @@
+import { Foglio, it } from './foglio.js';
+import { DATI } from '../missioni/ciclo-lavoro-dati.js';
+export function ciclo(i, o = {}) {
+  const f = new Foglio(o), { D, d, L, Lg } = i.v, R = D / 2, r = d / 2, x = L - Lg, c = DATI.smusso, [gb, gp] = DATI.gola, g = i.gola, P = [[0, -R], [x, -R], ...(g ? [[x, -r + gp], [x + gb, -r + gp], [x + gb, -r]] : [[x, -r]]), [L - c, -r], [L, -r + c]]; f.poli('gr', [...P, ...P.map(([a, b]) => [a, -b]).reverse()]); f.linea('gr', x, -R, x, R); f.linea('gr', L - c, -r, L - c, r); if (g) f.linea('gr', x + gb, -r, x + gb, r); f.linea('fi asse', -6, 0, L + 6, 0);
+  if (i.centro) f.P.push(`<path class="fi" style="stroke-dasharray:2 1.2;fill:none" d="M${L} -3 L${L - 3} -1.6 H${L - 7} L${L - 8} 0 L${L - 7} 1.6 H${L - 3} L${L} 3"/>`);
+  f.vert({ k: 'D', t: 'Ø' + it(D) }, -R, R, -11, 0); f.vert({ k: 'd', t: 'Ø' + it(d), es: 0, ei: -.1 }, -r, r, L + 16, L); f.oriz({ k: 'Lg', t: it(Lg) }, x, L, R + 11, R, r); f.oriz({ k: 'L', t: it(L) }, 0, L, R + 23, R, r); const t = `${it(c)}×45°`; f.testi.sm = t;
+  f.gruppo('sm', `<path d="M${L - c / 2} ${-r + c / 2} L${L + 4} ${-R - 6} H${L + 22}"/>${f.fr(L - c / 2, -r + c / 2, 125)}<text x="${L + 13}" y="${-R - 7.6}" style="text-anchor:middle">${t}</text>`, L + 13, -R - 9, 24, 11); if (g) { f.testi.go = `${it(gb)}×${it(gp)}`; f.gruppo('go', `<path d="M${x + gb / 2} ${-r + gp} L${x + 8} ${-R - 6} H${x + 28}"/>${f.fr(x + gb / 2, -r + gp, 112)}<text x="${x + 18}" y="${-R - 7.6}" style="text-anchor:middle">${it(gb)}×${it(gp)}</text>`, x + 18, -R - 9, 24, 11); } f.cartiglio(i.nome, i.materiale, 'ISO 2768-m', L / 2 - 46, R + 30); return f.fine('Disegno del pezzo di cui fare il ciclo');
+}

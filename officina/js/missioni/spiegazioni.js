@@ -73,5 +73,41 @@ export const MISSIONI = {
     ['Hai scelto da dove si vede meglio la forma.', 'Quella vista fa capire subito il pezzo.', 'Una vista scelta male riempie il disegno di linee nascoste.'],
     ['Hai portato le misure in scala.', 'La scala cambia la lunghezza sul foglio. Le quote restano quelle vere.', 'Se scrivi la misura ridotta, il pezzo viene fatto piccolo.', 1],
     ['Hai disegnato gli spigoli in ogni vista.', 'Continua se si vede, a tratti se è coperta dal materiale.', 'Una linea mancante è una lavorazione che nessuno farà.'],
-    ['Hai messo solo le quote necessarie.', 'Devono bastare per rifare il pezzo, senza ripetersi.', 'Due quote che si contraddicono fermano il lavoro.']] }
+    ['Hai messo solo le quote necessarie.', 'Devono bastare per rifare il pezzo, senza ripetersi.', 'Due quote che si contraddicono fermano il lavoro.']] },
+  'cono-tornio': { vedi: 'Un pezzo con la punta conica e la sua sede. Più avanti, un tornio con il carrino che si può girare.', capire: 'Come si passa dai diametri del disegno all’angolo da dare alla macchina.', serve: 'I coni centrano e bloccano i pezzi: codoli, contropunte, pulegge. Se l’angolo è sbagliato, toccano in un punto solo e si staccano.', passi: [
+    ['Hai trovato i diametri e la lunghezza del cono.', 'Bastano per conoscere l’angolo. La lunghezza è solo quella della parte conica.', 'Se usi la lunghezza di tutto il pezzo, l’angolo viene troppo piccolo.'],
+    ['Hai diviso per due la differenza fra i diametri e hai trovato l’inclinazione.', 'Il pezzo gira: l’utensile segue un lato solo del cono.', 'Senza dividere per due, il cono viene inclinato il doppio.', 1],
+    ['Hai girato il carrino e lo hai bloccato.', 'È il carrino che guida l’utensile lungo il lato del cono.', 'Un carrino non bloccato si sposta mentre taglia.'],
+    ['Hai tornito in più passate partendo dalla punta.', 'In punta c’è più materiale da togliere. Ogni passata allunga il cono.', 'Una passata troppo grossa spezza la placchetta.'],
+    ['Hai misurato diametro e inclinazione.', 'Il diametro da solo non basta: può essere giusto anche con l’angolo sbagliato.', 'Un cono con l’angolo sbagliato si stacca durante il lavoro.']] },
+  'esagono-divisore': { vedi: 'Un divisore con la sua manovella e un tondo stretto nel mandrino. Più avanti arriva la fresa.', capire: 'Come si fanno facce tutte uguali senza misurarle una per una.', serve: 'Teste di viti, attacchi quadri e ruote dentate nascono così: una lavorazione, una rotazione precisa, e si ripete.', passi: [
+    ['Hai letto diametro, chiave e numero di facce.', 'La chiave dice quanto devono essere vicine due facce opposte.', 'Se confondi chiave e diametro, togli troppo o troppo poco.'],
+    ['Hai calcolato i giri della manovella e la profondità.', 'Quaranta giri fanno un giro del pezzo. Il resto della divisione si conta con i fori.', 'Un errore piccolo si somma a ogni faccia: l’ultima finisce fuori posto.', 1],
+    ['Hai sfiorato il tondo e impostato la profondità.', 'Vale per tutte le facce: si imposta una volta sola.', 'Se la cambi fra una faccia e l’altra, la chiave non entra dritta.'],
+    ['Hai bloccato il divisore, fresato e girato la manovella.', 'Bloccato, il pezzo non può girare mentre la fresa spinge.', 'Un divisore libero lascia una faccia storta e può rompere la fresa.'],
+    ['Hai misurato la chiave e contato le facce.', 'Si misura fra facce opposte, in più punti.', 'Anche una sola faccia sbagliata rende il pezzo inutile.']] },
+  'lamiera-piegata': { vedi: 'Una striscia con delle righe disegnate sul bordo. Poi una cesoia e una pressa piegatrice.', capire: 'Perché la lamiera da tagliare è più corta della somma dei lati.', serve: 'Staffe, coperchi e canaline sono lamiere piegate. Se il taglio è sbagliato lo scopri solo dopo la piega.', passi: [
+    ['Hai visto che cosa succede dentro una piega.', 'Fuori la lamiera si allunga, dentro si accorcia. In mezzo c’è la fibra neutra.', 'Con un raggio troppo piccolo la parte esterna si crepa.'],
+    ['Hai letto lati, spessore e raggio interno.', 'I lati sono quotati fuori: comprendono spessore e curva.', 'Scambiare misura interna ed esterna cambia il pezzo di due spessori.'],
+    ['Hai sommato i tratti dritti e la curva.', 'La curva si misura sulla fibra neutra, che non cambia lunghezza.', 'Sommando i lati esterni conti l’angolo due volte.', 1],
+    ['Hai tagliato, regolato il riscontro e scelto l’angolo.', 'Il riscontro decide dove cade la piega. L’angolo tiene conto del ritorno elastico.', 'Senza contare il ritorno, l’angolo resta aperto.'],
+    ['Hai piegato tenendo le mani lontane e misurato il pezzo.', 'Il punzone non si ferma sulle dita.', 'Quando il lato sale, può colpire il viso: non stare chinato sopra.']] },
+  'cordone-angolo': { vedi: 'Due lamiere a T e la torcia di una saldatrice a filo. Il metallo esce dal filo e riempie l’angolo.', capire: 'Da che cosa dipende la grossezza di un cordone e come si ottiene quella del disegno.', serve: 'Telai, mensole e supporti stanno insieme grazie a cordoni come questo. Un cordone sbagliato può cedere senza avvisare.', passi: [
+    ['Hai letto il simbolo: triangolo, gola e lunghezza.', 'Il simbolo dice tutto senza disegnare il cordone.', 'Se scambi gola e lato, il cordone viene troppo sottile.'],
+    ['Hai scelto la riga della tabella con la lamiera più sottile.', 'È quella che si scalda e si buca per prima.', 'Troppa corrente buca la lamiera, troppo poca non la fonde.'],
+    ['Hai calcolato la velocità della torcia.', 'Il metallo che esce in un minuto deve riempire il cordone.', 'Andando a occhio la gola cambia da un cordone all’altro.', 1],
+    ['Hai pulito, aperto il gas, messo le protezioni e saldato.', 'Il gas tiene lontana l’aria. I bordi puliti non fanno buchi.', 'L’arco brucia gli occhi in un attimo, anche a chi passa vicino.'],
+    ['Hai misurato la gola e cercato i difetti.', 'Una gola bassa si riprende. Pori e incollature no.', 'Un cordone incollato da fuori può sembrare bello, ma non tiene.']] },
+  'albero-oscillante': { vedi: 'Un albero su due appoggi e un comparatore che lo tocca. Più avanti compare la pressa.', capire: 'Come si misura una piega che a occhio non si vede, e come si toglie senza rovinare l’albero.', serve: 'Un albero storto fa vibrare la macchina e consuma cuscinetti e tenute. Prima di montarlo si controlla.', passi: [
+    ['Hai letto il riquadro: oscillazione, valore, riferimento A-B.', 'Il valore da solo non basta: conta rispetto a quale asse si misura.', 'Se appoggi l’albero in altri punti, misuri un’altra cosa.'],
+    ['Hai misurato tre sezioni con il comparatore.', 'La piega non è uguale dappertutto: si cerca dove è più grande.', 'La lettura più alta da sola non dice niente: conta la differenza.'],
+    ['Hai trovato oscillazione, eccentricità e corsa.', 'L’ago vede lo spostamento due volte. La pressa deve superare la parte elastica.', 'Se usi l’oscillazione al posto dell’eccentricità, pieghi dall’altra parte.', 1],
+    ['Hai messo il punto alto in su e hai premuto.', 'La forza va nella direzione opposta alla piega.', 'Troppa corsa fa nascere una crepa. Meglio poco e due volte.'],
+    ['Hai fatto di nuovo un giro in ogni sezione.', 'Solo la misura dice se l’albero è dritto.', 'Una crepa piccola non cambia la misura, ma l’albero si romperà.']] },
+  'ciclo-lavoro': { vedi: 'Un perno nel tornio. Più avanti lo costruisci dalla barra, una fase alla volta.', capire: 'Perché le fasi hanno un ordine e quanto tempo costa un pezzo.', serve: 'In officina si lavora con un foglio di ciclo. Chi lo sa leggere e preparare lavora sicuro e fa preventivi veri.', passi: [
+    ['Hai trovato sul disegno le lavorazioni da fare.', 'Ogni forma e ogni tolleranza chiedono una fase.', 'Una lavorazione dimenticata si scopre alla fine, quando costa di più.'],
+    ['Hai messo in ordine le fasi.', 'Ogni fase ha bisogno di qualcosa che è stato fatto prima.', 'Con l’ordine sbagliato una fase cancella l’altra.'],
+    ['Hai calcolato giri, passate e tempi.', 'Il tempo dipende da lunghezza, avanzamento, giri e passate.', 'Se conti una passata sola, il preventivo è sbagliato.', 1],
+    ['Hai eseguito il ciclo con l’utensile giusto in ogni fase.', 'La placchetta robusta sgrossa, quella affilata finisce.', 'Senza sovrametallo per spianare, il pezzo viene corto.'],
+    ['Hai misurato diametro e lunghezze.', 'Se una misura è fuori, il ciclo dice quale fase ripetere.', 'Non si passa al pezzo dopo senza avere controllato il primo.']] }
 };

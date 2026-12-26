@@ -54,3 +54,4 @@ body[data-fine="1"] #tappa{max-height:none;flex:1}body[data-fine="1"] #corpo{dis
 .comandi .riga{border-bottom:0;padding:3px 0 7px}.comandi+.lett{margin-bottom:8px}
 @media (max-width:880px) and (orientation:portrait){body[data-lezione][data-scheda=banco] .app{grid-template-rows:25% minmax(0,1fr)}.comandi .scelta{margin:2px 0 7px}.comandi .tit{margin-bottom:3px}}
 @media (max-width:360px){.leve.tre button{font-size:14.5px;padding-left:2px;padding-right:2px}}
+.cic{margin:0 0 9px;padding:0;list-style:none;counter-reset:f;display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13.5px}.cic li{counter-increment:f;padding:3px 8px;border-radius:8px;background:var(--fondo);color:var(--tenue,#aab4b6)}.cic li::before{content:counter(f) ". "}.cic li.si{color:var(--strum)}.cic li.si::after{content:" ✓"}.cic li.ora{outline:2px solid currentColor;color:inherit;font-weight:600}

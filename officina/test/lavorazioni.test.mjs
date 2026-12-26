@@ -2,7 +2,7 @@
 import { readdirSync } from 'node:fs';
 import { controlla } from '../js/conti.js';
 let ok = 0, ko = 0; const v = (n, c, d = '') => { if (c) ok++; else if (ko++ < 30) console.log('NO', n, d); };
-const ID = process.argv[2] ? [process.argv[2]] : ['boccola-sezione', 'piastra-forata', 'foro-filettato', 'accoppiamento', 'superficie-finita', 'materiale-giusto', 'barra-taglio', 'rilievo-pezzo'].filter(id => readdirSync(new URL('../js/fisica/', import.meta.url)).includes(id + '.js'));
+const ID = process.argv[2] ? [process.argv[2]] : ['boccola-sezione', 'piastra-forata', 'foro-filettato', 'accoppiamento', 'superficie-finita', 'materiale-giusto', 'barra-taglio', 'rilievo-pezzo', 'cono-tornio', 'esagono-divisore', 'lamiera-piegata', 'cordone-angolo', 'albero-oscillante', 'ciclo-lavoro'].filter(id => readdirSync(new URL('../js/fisica/', import.meta.url)).includes(id + '.js'));
 for (const id of ID) {
   const F = await import(`../js/fisica/${id}.js`), M = await import(`../js/missioni/${id}-dati.js`); let par = 0;
   for (const k of ['breve', 'saprai', 'argomenti', 'prima']) v(id + ' scopo ' + k, M.SCOPO[k]); for (const k of ['inizio', 'leggi', 'calcola', 'lavora', 'controlla']) v(id + ' aiuti ' + k, M.TESTI.aiuti[k]?.length === 3); const lung = t => typeof t === 'string' && t.split(/\s+/).length > 25; for (const L of Object.values(M.TESTI.aiuti)) for (const t of L) if (lung(t)) par++; v(id + ' testi corti', !par);

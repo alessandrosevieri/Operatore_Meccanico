@@ -1,5 +1,5 @@
 // Controllo dei calcoli: dice se l'errore è di impostazione, di unità o di conto. Non dà mai il risultato.
-export const FATT = { g: 1, kg: 1000, mm: 1, cm: 10, m: 1000, 'µm': .001, passate: 1, '': 1, N: 1, 'giri/min': 1, 'm/min': 1, '°': 1 };
+export const FATT = { g: 1, kg: 1000, mm: 1, cm: 10, m: 1000, 'µm': .001, passate: 1, '': 1, N: 1, 'giri/min': 1, 'm/min': 1, '°': 1, min: 1, h: 60, s: 1 / 60 };
 export const leggi = s => { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace('−', '-'); return /^-?\d*\.?\d+$/.test(s) ? +s : NaN; };
 const vicino = (a, b, t = .004) => Math.abs(a - b) <= t * Math.abs(b) + 1e-9;
 // tipo: ok | vuoto | unita | impostazione | conto

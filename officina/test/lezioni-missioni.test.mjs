@@ -1,4 +1,4 @@
-// Controlli sulle lezioni guidate delle nove missioni: node officina/test/lezioni-missioni.test.mjs
+// Controlli sulle lezioni guidate delle missioni: node officina/test/lezioni-missioni.test.mjs
 globalThis.location ||= { search: '' }; const { LEZIONI: MISSIONI } = await import('../js/accesso.js');
 let ok = 0, ko = 0; const v = (n, c, d = '') => { if (c) ok++; else { ko++; console.log('NO', n, d); } }, parole = t => t.split(/\s+/).length; let tot = 0;
 for (const { id, guidate } of MISSIONI) { if (id === 'tre-viste') continue; v(id + ' nell’elenco', !!guidate); const { LEZIONI, ARGOMENTI, TEMI, VEDI } = await import(`../js/lezioni/${id}-lezioni.js`), B = await import(`../js/lezioni/${id}-banco.js`); tot += LEZIONI.length;
